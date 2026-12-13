@@ -20,6 +20,7 @@
 \author{[NOME DO/A ALUNO/A]\\\small Instituto Federal do Norte de Minas Gerais --- Campus Montes Claros\\\small Bacharelado em Ciência da Computação; disciplina de Física}
 \date{13 de dezembro de 2026}
 
+\begin{document}
 \begin{abstract}
 Este trabalho reconstrói computacionalmente o argumento de Rømer sobre a propagação finita da luz usando passagens aparentes de Io diante e atrás do disco de Júpiter no Stellarium 26.3.0, controlado pelo protocolo MCP local. Foram examinadas 12 épocas entre junho de 2025 e abril de 2026. Uma varredura automatizada localizou mínimos da separação angular, comparou os horários com a correção de tempo-luz desligada e ligada e registrou distância e instante em UTC. Dos 88 registros candidatos, 68 pares passaram os critérios geométricos e temporais; os demais foram mantidos no CSV com justificativa de descarte. O ajuste linear completo forneceu $\hat c_{\mathrm{sim}}=294\,052\pm115\,605~\mathrm{km/s}$, com erro relativo de 1,91\% em relação ao valor de referência. A dispersão e a incerteza elevada limitam a precisão. Como o Stellarium gera os horários com um modelo que já inclui a propagação da luz, esse resultado verifica internamente o simulador e não constitui uma determinação observacional independente de $c$.
 
@@ -160,7 +161,7 @@ Completa & 68 & $466.72$ & $3.401\times10^{-6}$ & $1.337\times10^{-6}$ & 294052 
 \end{tabular}
 \end{table}
 
-\input{resultados_roemer/graficos.tex}
+\input{graficos.tex}
 
 Os gráficos mostram a associação aproximadamente linear entre atraso e distância, mas também uma dispersão ampla e resíduos grandes. A regressão completa tem menor erro relativo que as amostras menores, enquanto a incerteza continua elevada. Os eventos não são independentes em sentido estrito: vários compartilham a mesma janela de época e os mesmos modelos orbitais. 
 
@@ -197,7 +198,7 @@ Os dados foram coletados automaticamente pelo Stellarium 26.3.0 por meio do MCP 
 \bibitem{StellariumGuide} STELLARIUM. \emph{Stellarium User Guide}, versão 26.3, 2026. Seções sobre \emph{Simulate light speed}, Remote Control e scripting. Disponível em: https://stellarium.org/guide/. Acesso em: 13 dez. 2026.
 \bibitem{Goldstein1973} GOLDSTEIN JR., S. J.; TRASCO, J. D.; OGBURN III, T. J. On the velocity of light three centuries ago. \emph{The Astronomical Journal}, v. 78, p. 122--125, 1973.
 \bibitem{Falchi2026} FALCHI, Fabio; FURGONI, Riccardo; GATTILLO, Paolo; FRANCESIO, Maurizio. De mora luminis: Roemer’s discovery 350 years later. \emph{European Journal of Physics}, v. 47, 025802, 2026. doi:10.1088/1361-6404/ae3f66.
-\end{bibliography}
+\end{thebibliography}
 
 \appendix
 \section{Arquivos e reprodução}
@@ -206,7 +207,7 @@ O arquivo \texttt{dados\_roemer\_stellarium.csv} contém os registros aceitos e 
 Com Stellarium aberto e o plug-in Remote Control ativo na porta 8090, execute a partir da pasta \texttt{.tools}: \texttt{node run\_roemer\_mcp.mjs}, \texttt{node process\_roemer\_mcp.mjs} e \texttt{node analyze\_roemer\_mcp.mjs}. O primeiro comando aciona a varredura via MCP; os demais pareiam e analisam os dados. O critério completo de filtragem está no CSV e no processador.
 
 \clearpage
-\input{resultados_roemer/dados_validos.tex}
+\input{dados_validos.tex}
 
 \section{Declaração sobre o alcance dos resultados}
 Os horários analisados não foram lidos visualmente pelo aluno: foram obtidos pelo motor de scripts do Stellarium a partir de mínimos angulares. O artigo chama esses registros de reconstrução computacional. Uma entrega observacional completa ainda requer conferência visual das passagens, capturas de tela e, para estudar eclipses na sombra joviana, um critério geométrico próprio. O CSV mantém os dados brutos para que essa conferência possa ser feita.

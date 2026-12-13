@@ -35,6 +35,7 @@ Microsoft/
 *.synctex.gz
 *.toc
 artigo_roemer.pdf
+.local
 
 # Regenerable analysis outputs
 resultados_roemer/*.png
