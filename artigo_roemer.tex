@@ -17,20 +17,26 @@
 
 \title{Reconstrução computacional do método de Rømer com Io e o Stellarium\\[4pt]\large A computational reconstruction of Rømer's method using Io and Stellarium}
 
-\author{[NOME DO/A ALUNO/A]\\\small Instituto Federal do Norte de Minas Gerais --- Campus Montes Claros\\\small Bacharelado em Ciência da Computação; disciplina de Física}
-\date{13 de dezembro de 2026}
+\author{ANDRÉ FELIPE DE OLIVEIRA LOPES\\\small Instituto Federal do Norte de Minas Gerais --- Campus Montes Claros\\\small Bacharelado em Ciência da Computação; disciplina de Física}
+\date{Dezembro de 2026}
 
 \begin{document}
+\maketitle
+
 \begin{abstract}
+\fontsize{10.5}{14}\selectfont
 Este trabalho reconstrói computacionalmente o argumento de Rømer sobre a propagação finita da luz usando passagens aparentes de Io diante e atrás do disco de Júpiter no Stellarium 26.3.0, controlado pelo protocolo MCP local. Foram examinadas 12 épocas entre junho de 2025 e abril de 2026. Uma varredura automatizada localizou mínimos da separação angular, comparou os horários com a correção de tempo-luz desligada e ligada e registrou distância e instante em UTC. Dos 88 registros candidatos, 68 pares passaram os critérios geométricos e temporais; os demais foram mantidos no CSV com justificativa de descarte. O ajuste linear completo forneceu $\hat c_{\mathrm{sim}}=294\,052\pm115\,605~\mathrm{km/s}$, com erro relativo de 1,91\% em relação ao valor de referência. A dispersão e a incerteza elevada limitam a precisão. Como o Stellarium gera os horários com um modelo que já inclui a propagação da luz, esse resultado verifica internamente o simulador e não constitui uma determinação observacional independente de $c$.
 
 \textbf{Palavras-chave:} Rømer; Io; Stellarium; MCP; tempo de propagação da luz; regressão linear.
 \end{abstract}
 
-\section*{Abstract}
+\renewcommand{\abstractname}{Abstract}
+\begin{abstract}
+\fontsize{10.5}{14}\selectfont
 This work computationally reconstructs Rømer's argument for finite light propagation using apparent transits and occultations of Io by Jupiter in Stellarium 26.3.0, controlled through the local MCP interface. Twelve epochs between June 2025 and April 2026 were examined. An automated scan located minima in angular separation, compared event times with the light-time correction disabled and enabled, and recorded UTC timestamps and distance. Of 88 candidate records, 68 pairs passed the geometric and temporal criteria; every rejected record remains in the CSV with a reason. The full linear fit yielded $\hat c_{\mathrm{sim}}=294,052\pm115,605~\mathrm{km/s}$, a relative error of 1.91\% against the reference value. The scatter and large uncertainty limit the precision. Since Stellarium generates the timestamps with a model that already includes light propagation, this result is an internal simulator check rather than an independent observational determination of $c$.
 
 \textbf{Keywords:} Rømer; Io; Stellarium; MCP; light-travel time; linear regression.
+\end{abstract}
 
 \section{Introdução}
 Em 1676, Ole Rømer apresentou argumentos baseados em observações das aparições e desaparecimentos de Io, primeiro satélite galileano de Júpiter, para defender que a luz não se propagava instantaneamente. O fato central era a existência de atrasos sistemáticos ou antecipações de eclipses sucessivos quando a Terra se aproximava ou se afastava de Júpiter. Esse reconhecimento histórico não exigiu inicialmente uma expressão numérica direta para $c$; antes, mostrou que um relógio periódico astronômico não era recebido na Terra exatamente no ritmo indicado pelo modelo orbital simples.
