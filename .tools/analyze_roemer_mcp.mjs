@@ -1,0 +1,42 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(process.cwd(),'..');
+const data=JSON.parse(fs.readFileSync(path.join(root,'dados_roemer_stellarium_mcp.json'),'utf8'));
+const rows=data.events.filter(x=>x.discarded==='no').map(x=>({...x,x:Number(x.D_UA)*149597870.7,y:Number(x.delta_s)}));
+const epochs=[...new Set(rows.map(x=>x.epoch))].sort();
+function firstPer(epList){return epList.map(ep=>rows.find(x=>x.epoch===ep)).filter(Boolean)}
+const sample3=firstPer([epochs[0],epochs[Math.floor((epochs.length-1)/2)],epochs.at(-1)]);
+const sample12=firstPer(epochs);
+const sample24=epochs.flatMap(ep=>rows.filter(x=>x.epoch===ep).slice(0,2));
+function fit(a){
+  const n=a.length, mx=a.reduce((s,x)=>s+x.x,0)/n,my=a.reduce((s,x)=>s+x.y,0)/n;
+  const sxx=a.reduce((s,x)=>s+(x.x-mx)**2,0),sxy=a.reduce((s,x)=>s+(x.x-mx)*(x.y-my),0),b=sxy/sxx,intercept=my-b*mx;
+  const residuals=a.map(x=>x.y-(intercept+b*x.x)),sse=residuals.reduce((s,x)=>s+x*x,0),sigmaY=Math.sqrt(sse/(n-2)),sigmaB=sigmaY/Math.sqrt(sxx),c=1/b,sigmaC=sigmaB/(b*b);
+  return {n,a_s:intercept,b_s_km:b,sigma_b_s_km:sigmaB,c_km_s:c,sigma_c_km_s:sigmaC,relative_error_percent:100*Math.abs(c-299792.458)/299792.458,residuals};
+}
+const samples=[['3_eventos',sample3],['12_eventos',sample12],['24_eventos',sample24],['completa',rows]];
+const results=samples.filter(([,s])=>s.length>2).map(([name,s])=>({name,...fit(s)}));
+const out=path.join(root,'resultados_roemer');fs.mkdirSync(out,{recursive:true});
+const cols=['amostra','N','a_s','b_s_km','sigma_b_s_km','c_km_s','sigma_c_km_s','erro_relativo_percentual'];
+const esc=x=>'"'+String(x??'').replaceAll('"','""')+'"';
+fs.writeFileSync(path.join(out,'resumo_regressoes.csv'),[cols.join(','),...results.map(r=>[r.name,r.n,r.a_s,r.b_s_km,r.sigma_b_s_km,r.c_km_s,r.sigma_c_km_s,r.relative_error_percent].map(esc).join(','))].join('\n')+'\n','utf8');
+const summary=results.find(x=>x.name==='completa');
+const px=x=>1+10*(x-Math.min(...rows.map(r=>r.x)))/(Math.max(...rows.map(r=>r.x))-Math.min(...rows.map(r=>r.x)));
+const py=y=>1+4.4*(y-Math.min(...rows.map(r=>r.y)))/(Math.max(...rows.map(r=>r.y))-Math.min(...rows.map(r=>r.y)));
+const xx0=Math.min(...rows.map(r=>r.x)),xx1=Math.max(...rows.map(r=>r.x)),yy0=Math.min(...rows.map(r=>r.y)),yy1=Math.max(...rows.map(r=>r.y));
+const pointCommands=rows.map(r=>`\\fill[black] (${px(r.x).toFixed(3)},${py(r.y).toFixed(3)}) circle (1.1pt);`).join('');
+const fitList=`(${px(xx0).toFixed(3)},${py(summary.a_s+summary.b_s_km*xx0).toFixed(3)}) -- (${px(xx1).toFixed(3)},${py(summary.a_s+summary.b_s_km*xx1).toFixed(3)})`;
+const residualMin=Math.min(...summary.residuals),residualMax=Math.max(...summary.residuals);
+const ry=y=>1+4.4*(y-residualMin)/(residualMax-residualMin||1);
+const residualCommands=rows.map((r,i)=>`\\fill[black] (${px(r.x).toFixed(3)},${ry(summary.residuals[i]).toFixed(3)}) circle (1.1pt);`).join('');
+const xTicks=[0,1,2,3,4,5].map(i=>({x:1+2*i,label:(xx0+(xx1-xx0)*i/5)/1e6}));
+const yTicks=[0,1,2,3,4,5].map(i=>({y:1+4.4*i/5,label:yy0+(yy1-yy0)*i/5}));
+const gridX=xTicks.map(t=>`\\draw[gray!25] (${t.x},0.7)--(${t.x},5.5);\\node[below] at (${t.x},0.65){\\scriptsize ${t.label.toFixed(1)}};`).join('');
+const gridY=yTicks.map(t=>`\\draw[gray!25] (0.8,${t.y.toFixed(3)})--(11.5,${t.y.toFixed(3)});\\node[left] at (0.75,${t.y.toFixed(3)}){\\scriptsize ${t.label.toFixed(0)}};`).join('');
+const zeroY=ry(0);
+const tikz=`% Generated from dados_roemer_stellarium_mcp.json; N=${rows.length}\n\\begin{figure}[ht]\n\\centering\\begin{tikzpicture}[x=1cm,y=1cm]\n\\draw[->] (0.5,0.7)--(11.7,0.7) node[right]{Distância Terra--Júpiter ($10^6$ km)};\n\\draw[->] (0.7,0.5)--(0.7,5.7) node[above]{Atraso $\\delta$ (s)};\n${gridX}${gridY}\n\\draw[thick,blue] ${fitList};${pointCommands}\n\\node[anchor=west] at (1,5.65){\\scriptsize OLS: $\\hat c_{\\mathrm{sim}}=${summary.c_km_s.toFixed(0)}\\,\\mathrm{km/s}$; $N=${rows.length}$};\n\\end{tikzpicture}\\caption{Atraso pareado e ajuste linear. Os atrasos vêm do próprio modelo de tempo-luz do Stellarium.}\\label{fig:ajuste}\n\\end{figure}\n\\begin{figure}[ht]\\centering\\begin{tikzpicture}[x=1cm,y=1cm]\n\\draw[->] (0.5,0.7)--(11.7,0.7) node[right]{Distância Terra--Júpiter ($10^6$ km)};\\draw[->] (0.7,0.5)--(0.7,5.7) node[above]{Resíduo (s)};\\draw[gray!25] (0.8,${zeroY.toFixed(3)})--(11.5,${zeroY.toFixed(3)});${residualCommands}\n\\node[anchor=west] at (1,5.65){\\scriptsize $r_i=\\delta_i-(\\hat a+\\hat bD_i)$};\\end{tikzpicture}\\caption{Resíduos do ajuste completo; a linha horizontal marca resíduo zero.}\\label{fig:residuos}\\end{figure}\n`;
+fs.writeFileSync(path.join(out,'graficos.tex'),tikz,'utf8');
+const texRows=rows.map(e=>`\\texttt{${e.id}} & ${e.epoch} & ${e.t_sem.replace('T',' ').replace('Z','')} & ${e.t_com.replace('T',' ').replace('Z','')} & ${e.delta_s.toFixed(0)} & ${e.D_UA.toFixed(5)} & ${e.event_type==='transit'?'T':'O'} \\\\`).join('\n');
+fs.writeFileSync(path.join(out,'dados_validos.tex'),`\\begin{longtable}{@{}l l l l r r c@{}}\n\\caption{Pares válidos registrados pelo Stellarium. Horários em UTC; T = trânsito e O = ocultação.}\\label{tab:dados}\\\\\n\\toprule ID & Época & $t_{\\rm sem}$ & $t_{\\rm com}$ & $\\delta$ (s) & $D$ (UA) & Tipo \\\\ \\midrule\\endfirsthead\n\\toprule ID & Época & $t_{\\rm sem}$ & $t_{\\rm com}$ & $\\delta$ (s) & $D$ (UA) & Tipo \\\\ \\midrule\\endhead\n${texRows}\n\\bottomrule\\end{longtable}\n`,'utf8');
+fs.writeFileSync(path.join(out,'resumo_tabela.tex'),results.map(r=>`\\texttt{${r.name.replaceAll('_','\\_')}} & ${r.n} & ${r.a_s.toFixed(2)} & ${r.b_s_km.toExponential(3)} & ${r.sigma_b_s_km.toExponential(2)} & ${r.c_km_s.toFixed(0)} & ${r.sigma_c_km_s.toFixed(0)} \\\\`).join('\n'),'utf8');
+console.log(JSON.stringify({validRows:rows.length,discarded:data.events.length-rows.length,distanceUA:[Math.min(...rows.map(r=>r.D_UA)),Math.max(...rows.map(r=>r.D_UA))],deltaSec:[Math.min(...rows.map(r=>r.y)),Math.max(...rows.map(r=>r.y))],results:results.map(({residuals,...r})=>r)},null,2));

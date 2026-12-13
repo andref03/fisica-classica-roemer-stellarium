@@ -1,0 +1,351 @@
+Como estimar a velocidade da luz
+observando os eclipses de Io?
+Do argumento de Rømer à reconstrução computacional com o Stellarium
+Prof. Marcos Carvalho
+Instituto Federal do Norte de Minas Gerais
+Campus Montes Claros
+Bacharelado em Ciência da Computação – Física
+Proposta de atividade não presencial – 30 pontos
+A pergunta física
+• Io dá uma volta em Júpiter em
+aproximadamente 42 h 28 min.
+• Seus eclipses podem marcar
+instantes sucessivos.
+• Por que alguns eclipses parecem
+atrasar e outros adiantar?
+Sol
+Io
+Júpiter
+região de sombra
+de Júpiter
+É a repetição de um mesmo fenômeno astronômico que permite tratar Io como um relógio natural.
+2/31
+Passo 1 – Io como relógio celeste
+PIo ≈ 1,769 dia ≈ 42 h 28 min
+Notação que usaremos
+PIo duração aproximada de uma revolução de Io.
+n número inteiro de revoluções entre dois eventos equivalentes.
+nPIo intervalo previsto entre eventos, no modelo periódico simples.
+tem n − tem 0 ≃ nPIo
+Os símbolos tem indicam instantes de ocorrência no sistema joviano, antes de considerar a viagem
+da luz.
+3/31
+O que n significa?
+tempo
+t0 t1 t2 t3 t4 t5
+PIo
+nPIo
+• Nesta ilustração, n = 5, mas PIo continua sendo um único período.
+• Observações recebidas na Terra podem não estar espaçadas exatamente de PIo.
+4/31
+Passo 2 – O instante em que a luz chega
+tobs i ≃ tem i + Di c
+Significado das grandezas
+• tem i : instante do evento no sistema de Júpiter;
+• tobs i : instante em que observamos esse evento na Terra;
+• Di: distância Terra–Júpiter na época considerada (aproximação);
+• c: velocidade de propagação da luz no vácuo.
+A ocorrência do eclipse e a chegada de sua luz aos nossos telescópios não são simultâneas.
+5/31
+Por que a distância Terra–Júpiter varia?
+Sol
+Terra próximaTerra distante
+Júpiter
+Dperto
+Dlonge
+esquema fora de escala
+A figura representa duas configurações idealizadas. Perto da conjunção, Júpiter não é observável da
+Terra; no Stellarium podemos simular essas datas.
+6/31
+Passo 3 – Uma distância adicional para a luz
+∆D = Dn − D0
+• Em uma aproximação geométrica ideal, comparar duas posições opostas da Terra
+leva a:
+∆D ≈ 2R⊕≈ 3,0×1011 m
+• R⊕: raio médio da órbita terrestre em torno do Sol (não o raio físico da Terra).
+• No cálculo real dos alunos, usar sempre Dn − D0, e não automaticamente 2R⊕.
+7/31
+Quanto tempo a mais?
+∆tluz = ∆D c
+0 s ≈ 1000 s
+tempo adicional estimado pela aproximação ∆D ≈ 2R⊕
+∆tluz ≈ 3,0×1011 m 3,0×108 m/s ≈ 1000 s
+Aproximadamente 16 minutos e 40 segundos.
+8/31
+Passo 4 – Prever o próximo eclipse
+tprev n = tobs 0 + nPIo
+Como interpretar
+• tobs 0 : instante de referência recebido na Terra;
+• nPIo: duração prevista de n revoluções;
+• tprev n : previsão do instante do evento n, se ignorarmos a variação do tempo de
+propagação.
+A previsão é ancorada em um eclipse observado. Assim, o atraso absoluto inicial não entra; o efeito
+relevante é a sua mudança ao longo do tempo.
+9/31
+Passo 5 – Comparar previsão e observação
+rn = tobs n − tprev n
+Terra se afastando de Júpiter
+Dn > D0
+rn > 0
+Eclipse chega mais tarde.
+Terra se aproximando de Júpiter
+Dn < D0
+rn < 0
+Eclipse chega mais cedo.
+O sinal do resíduo depende da escolha da época de referência 0.
+10/31
+Passo 6 – A equação que reúne o raciocínio
+tobs n − tobs 0 ≃ nPIo + Dn − D0 c
+(tobs n − tobs 0 ) − nPIo/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+∆tluz
+≃ ∆D c
+Forma moderna do método simplificado
+c ≃ Dn − D0
+(tobsn − tobs 0 ) − nPIo
+Estas são equações em notação atual. Rømer não publicou essa expressão algébrica nem um valor
+numérico direto de c.
+11/31
+Uma conta ilustrativa
+∆D = 2,88×108 km,
+(tobs n − tobs 0 ) − nPIo/bracehtipupleft /bracehtipdownright/bracehtipdownleft /bracehtipupright
+∆tluz
+= 960 s.
+c ≃ 2,88×108 km 960 s = 3,00×105 km/s
+Valores escolhidos apenas para demonstrar o cálculo; não são dados de uma observação.
+12/31
+Uma sutileza: qual fenômeno de Io observar?
+Eclipse
+Io entra na sombra de
+Júpiter.
+Ocultação
+Io fica atrás do disco de
+Júpiter.
+Trânsito
+Io passa diante do disco de
+Júpiter.
+Os desenhos são esquemáticos. Para comparar horários, precisamos definir e manter o mesmo tipo
+de evento e o mesmo critério visual.
+13/31
+O que a reconstrução histórica exige além da fórmula?
+• Relógios: pêndulos mecânicos e conferências astronômicas da hora.
+• Efemérides: prever quando Io desapareceria ou reapareceria.
+• Geometria: variar a distância Terra–Júpiter altera o tempo-luz; o ângulo de
+visão também interfere nos fenômenos observados.
+• Perturbações orbitais: um período médio não descreve todos os eventos
+exatamente.
+Um cuidado histórico
+Em 1676, Rømer estimou cerca de 22 minutos para a luz atravessar o diâmetro da
+órbita terrestre; Huygens depois estimou numericamente c.
+Fonte: Laporte (USP, 2017), seções 3.2–3.3; Observatório de Paris: 350 anos de Rømer.
+14/31
+Um documento histórico verdadeiro: manuscrito de Rømer
+• A Figura 8, página 50 da dissertação de
+Rafael Sobrinho Laporte (USP, 2017),
+reproduz registros manuscritos de eclipses
+de Io (1668–1678).
+• São anotadas datas, horários e indicações
+de imersão e emersão.
+• A figura permite discutir a origem e a
+confiabilidade dos dados.
+Transcrição ilustrativa
+1671 – Mar. 19
+1672 – Jan. 03
+1673 – Mar. 24
+1675 – Jul. 20
+1676 – Aug. 07
+1676 – Nov. 09
+I = imersão E = emersão
+Clique aqui para abrir a Figura 8 original (p. 50) no PDF da USP.
+Fonte: LAPORTE, R. S. (2017), figura 8, p. 50. A caixa à direita não é fac-símile do manuscrito.
+15/31
+Tabela 1 de Laporte: períodos aparentes calculados
+Intervalo Datas Voltas n Período médio Tipo
+I 19/03/1671 – 04/05/1671 26 1d 18h 28m 44s Emersão
+II 24/10/1671 – 20/02/1672 71 1d 18h 28m 17s Imersão
+III 07/03/1672 – 29/04/1672 30 1d 18h 28m 37s Emersão
+IV 27/11/1672 – 24/03/1673 66 1d 18h 28m 12s Imersão
+V 18/04/1673 – 04/08/1673 61 1d 18h 28m 47s Emersão
+VI 20/07/1675 – 29/10/1675 57 1d 18h 28m 50s Emersão
+VII 12/05/1676 – 13/06/1676 18 1d 18h 28m 21s Imersão
+VIII 07/08/1676 – 09/11/1676 53 1d 18h 28m 47s Emersão
+IX 09/06/1677 – 25/07/1677 26 1d 18h 28m 29s Imersão
+Questão de interpretação
+Por que os períodos aparentes diferem? Isso significa que o período físico de Io mudou em
+dezenas de segundos?
+Fonte: Dados da Tabela 1, p. 51, Laporte (2017), adaptados de Kristensen e Pedersen.
+16/31
+Do aquecimento à investigação
+Primeira atividade
+3 épocas:
+T−100, T0, T+100
+Nova atividade
+≥ 24 eventos
+≥ 12 épocas
+A nova tarefa não é apenas fazer mais medidas: é investigar a estabilidade do
+resultado, suas incertezas e os limites do modelo.
+17/31
+O que investigar no Stellarium?
+• Janela de simulação: junho de 2025 a abril de 2026.
+• Pelo menos 24 ocorrências de Io, em 12 épocas ou mais (ao menos duas por
+época).
+• Incluir datas antes, próximas e depois da oposição de Júpiter de janeiro de
+2026.
+• Para cada evento, identificar o mesmo fenômeno duas vezes: correção de
+tempo-luz desligada e ligada.
+Atenção
+As datas sugeridas na atividade são janelas de busca, não horários já determinados
+dos eclipses.
+18/31
+Experimento computacional: as duas configurações
+A. Simulate light speed desligado
+• Registrar t(sem) i ;
+• registrar tipo do evento e critério de
+identificação;
+• salvar evidência do horário.
+B. Simulate light speed ligado
+• Localizar a mesma ocorrência;
+• registrar t(com) i ;
+• anotar a distância Di e salvar evidência.
+δi = t (com) i − t (sem) i
+O controle fica em Visualização → Objetos do Sistema Solar (SSO), conforme a versão do
+Stellarium.
+Fonte: Stellarium User Guide (2026), item Simulate light speed: stellarium.org/guide.
+19/31
+A planilha é parte do experimento
+Campo O que significa Exemplo de registro Unidade
+id Identificador do evento E01, E02, ... –
+epoca Janela de observação 2025-07 –
+tipo_evento Ocultação ou eclipse ocultacao –
+t_sem Horário sem correção data e hora + fuso –
+t_com Horário com correção data e hora + fuso –
+D_UA Distância no evento valor exportado UA
+versao Versão do programa número da versão –
+Também registrar criterio e evidencia. Guardar os dados brutos sem arredondamento
+prematuro.
+20/31
+O programa faz a passagem dos dados à física
+δi = a + bDi + εi =⇒ ˆcsim = 1 ˆb
+O que o ajuste significa?
+• δi: atraso pareado em segundos;
+• Di: distância em quilômetros;
+• a: intercepto temporal (s);
+• b: inclinação em s/km;
+• εi: desvios não explicados pelo modelo.
+As unidades são decisivas: se D estiver em UA, o inverso de b será obtido em UA/s e precisará ser
+convertido.
+21/31
+O gráfico esperado e os resíduos
+4 4.5 5 5.5 6
+2,000
+2,500
+3,000
+Distância (UA)
+Atraso (s)
+• Ajustar uma reta, não apenas
+usar dois extremos.
+• Obter ˆb e sua incerteza.
+• Examinar os resíduos e
+tendências sistemáticas.
+• Comparar resultados com 3, 12 e
+24 ocorrências.
+Fonte: Gráfico didático com dados sintéticos para ilustrar a análise; não representa registros de alunos nem do Stellarium.
+22/31
+Mais registros tornam o resultado mais confiável?
+Uma questão que o programa precisa responder
+ˆc3 ˆc12 ˆc24
+• Os valores se tornam mais estáveis com o aumento da amostra?
+• Os registros cobrem diferentes distâncias Terra–Júpiter?
+• Um viés de identificação do evento pode permanecer mesmo com 24 medidas?
+Mais dados podem reduzir parte das flutuações aleatórias, mas não eliminam automaticamente erros
+sistemáticos.
+23/31
+Precisão, incerteza e erro relativo
+σc ≃ σb ˆb 2 e% = 100 |ˆc − cref| cref
+• σb: incerteza do coeficiente angular; σc: incerteza propagada.
+• cref = 299792,458 km/s: valor de referência exato em unidades SI.
+• Repetir a marcação do instante de seis eventos, com três tentativas por evento.
+• Discutir: relógio exibido, critério visual, zoom, geometria, modelo orbital e correlações.
+Erro relativo e incerteza não são a mesma coisa. Um valor próximo do conhecido pode estar baseado
+em um procedimento pouco confiável.
+24/31
+A limitação científica que não pode ser omitida
+O Stellarium já conhece a propagação da luz
+O programa usa modelos para posicionar corpos celestes e possui uma opção que simula o
+tempo de propagação luminosa.
+Recuperar c de dados gerados por esse modelo ̸= medir c de
+modo independente.
+• A tarefa é uma reconstrução/verificação computacional do método.
+• Uma determinação independente exigiria horários observacionais obtidos fora desse
+modelo.
+Fonte: Stellarium User Guide (2026), Simulate light speed; Laporte (2017), proposta didática.
+25/31
+O que entregar no Google Classroom?
+1 Artigo em PDF (8 a 12 páginas do texto principal).
+2 CSV com dados originais e cálculos.
+3 Código executável em Python ou outra linguagem + README.
+4 Capturas de tela que permitam auditar as medidas.
+5 Link de vídeo no YouTube (público ou não listado).
+Padrão mínimo
+Outra pessoa deve conseguir reproduzir os gráficos e cálculos a partir do CSV e do
+código entregues.
+26/31
+O artigo deve parecer um artigo científico
+Estrutura
+1 Título, resumo e palavras-chave.
+2 Introdução e objetivos.
+3 História e fundamentação física.
+4 Materiais e métodos.
+5 Resultados e discussão.
+6 Conclusões e referências.
+Evidências indispensáveis
+• Tabela dos dados e gráfico de ajuste.
+• Gráfico de resíduos.
+• Incerteza e limite de precisão.
+• Comparação 3/12/24 eventos.
+• Discussão crítica da simulação.
+Referências mínimas: Laporte (USP), manual do Stellarium e mais uma publicação científica
+verificável.
+27/31
+O vídeo: explicar o que realmente foi feito
+Duração: 7 a 12 minutos. Publicação não listada é aceita.
+1 Mostrar como localizar e identificar o evento de Io.
+2 Mostrar a configuração Simulate light speed ligada e desligada.
+3 Abrir o CSV e explicar o trecho principal do código.
+4 Exibir e interpretar os gráficos, ˆc e a incerteza.
+5 Explicar por que simulação não é medição independente.
+Não é necessário mostrar o rosto; avaliaremos o raciocínio, a demonstração e a reprodutibilidade.
+28/31
+Como a atividade será avaliada?
+Critério Pontos
+História, manuscrito e Tabela 1 de Laporte 4,0
+Amostragem e rastreabilidade de 24 eventos 6,0
+Código, regressão, resíduos e comparação de amostras 8,0
+Incertezas e limitações da simulação 5,0
+Artigo científico 4,0
+Vídeo demonstrativo 3,0
+Total 30,0
+O critério central não é obter o número mais próximo do valor de referência; é mostrar ciência bem
+feita.
+29/31
+O que pode nascer dessa atividade?
+• Um método computacional reproduzível para analisar dezenas de eventos de
+Io.
+• Um estudo sobre precisão, erros sistemáticos e limites do simulador.
+• Uma comparação com registros históricos e, em uma etapa futura, com
+observações astronômicas independentes.
+• Um possível trabalho orientado em Ensino de Física, sujeito a resultados e
+avaliação editorial.
+Pergunta final aos alunos
+O que precisaria mudar para que essa reconstrução se tornasse uma determinação
+observacional independente de c?
+30/31
+Referências essenciais e leitura obrigatória
+• LAPORTE, R. S. Ole Roemer e a velocidade da luz: explorando aspectos da natureza da
+ciência em uma proposta de ensino. USP, 2017.
+doi.org/10.11606/D.76.2018.tde-30012018-160438. Figura 8 (p. 50), Tabela 1 (p. 51).
+• STELLARIUM. User Guide, versão 26.3, 2026. stellarium.org/guide.
+• OBSERVATÓRIO DE PARIS. La vitesse de la lumière: 350 ans de Rømer. clic.obspm.fr.
+• GOLDSTEIN JR., S. J.; TRASCO, J. D.; OGBURN III, T. J. On the velocity of light
+three centuries ago. Astronomical Journal, 78, 122–125, 1973. Texto integral.
+Leia o enunciado completo antes de começar as medidas.
+31/31

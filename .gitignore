@@ -1,0 +1,41 @@
+# Python virtual environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node dependencies and package-manager logs
+node_modules/
+.tools/node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Windows and macOS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local Windows/PowerShell artifacts
+Microsoft/
+
+# LaTeX build products (keep source .tex and reference PDFs)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+artigo_roemer.pdf
+
+# Regenerable analysis outputs
+resultados_roemer/*.png
+resultados_roemer/dados_calculados.csv

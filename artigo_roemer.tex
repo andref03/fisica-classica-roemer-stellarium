@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,siunitx}
+\usepackage{graphicx,booktabs,caption,subcaption}
+\usepackage{geometry,xcolor,hyperref,enumitem}
+\usepackage{tikz}
+\usepackage{longtable}
+\geometry{top=2.2cm,bottom=2.2cm,left=2.2cm,right=2.2cm}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.25em}
+\sisetup{locale=BR,per-mode=symbol}
+\newcommand{\UA}{\mathrm{UA}}
+\newcommand{\PIo}{P_{\mathrm{Io}}}
+
+\title{Reconstrução computacional do método de Rømer com Io e o Stellarium\\[4pt]\large A computational reconstruction of Rømer's method using Io and Stellarium}
+
+\author{[NOME DO/A ALUNO/A]\\\small Instituto Federal do Norte de Minas Gerais --- Campus Montes Claros\\\small Bacharelado em Ciência da Computação; disciplina de Física}
+\date{13 de dezembro de 2026}
+
+\begin{abstract}
+Este trabalho reconstrói computacionalmente o argumento de Rømer sobre a propagação finita da luz usando passagens aparentes de Io diante e atrás do disco de Júpiter no Stellarium 26.3.0, controlado pelo protocolo MCP local. Foram examinadas 12 épocas entre junho de 2025 e abril de 2026. Uma varredura automatizada localizou mínimos da separação angular, comparou os horários com a correção de tempo-luz desligada e ligada e registrou distância e instante em UTC. Dos 88 registros candidatos, 68 pares passaram os critérios geométricos e temporais; os demais foram mantidos no CSV com justificativa de descarte. O ajuste linear completo forneceu $\hat c_{\mathrm{sim}}=294\,052\pm115\,605~\mathrm{km/s}$, com erro relativo de 1,91\% em relação ao valor de referência. A dispersão e a incerteza elevada limitam a precisão. Como o Stellarium gera os horários com um modelo que já inclui a propagação da luz, esse resultado verifica internamente o simulador e não constitui uma determinação observacional independente de $c$.
+
+\textbf{Palavras-chave:} Rømer; Io; Stellarium; MCP; tempo de propagação da luz; regressão linear.
+\end{abstract}
+
+\section*{Abstract}
+This work computationally reconstructs Rømer's argument for finite light propagation using apparent transits and occultations of Io by Jupiter in Stellarium 26.3.0, controlled through the local MCP interface. Twelve epochs between June 2025 and April 2026 were examined. An automated scan located minima in angular separation, compared event times with the light-time correction disabled and enabled, and recorded UTC timestamps and distance. Of 88 candidate records, 68 pairs passed the geometric and temporal criteria; every rejected record remains in the CSV with a reason. The full linear fit yielded $\hat c_{\mathrm{sim}}=294,052\pm115,605~\mathrm{km/s}$, a relative error of 1.91\% against the reference value. The scatter and large uncertainty limit the precision. Since Stellarium generates the timestamps with a model that already includes light propagation, this result is an internal simulator check rather than an independent observational determination of $c$.
+
+\textbf{Keywords:} Rømer; Io; Stellarium; MCP; light-travel time; linear regression.
+
+\section{Introdução}
+Em 1676, Ole Rømer apresentou argumentos baseados em observações das aparições e desaparecimentos de Io, primeiro satélite galileano de Júpiter, para defender que a luz não se propagava instantaneamente. O fato central era a existência de atrasos sistemáticos ou antecipações de eclipses sucessivos quando a Terra se aproximava ou se afastava de Júpiter. Esse reconhecimento histórico não exigiu inicialmente uma expressão numérica direta para $c$; antes, mostrou que um relógio periódico astronômico não era recebido na Terra exatamente no ritmo indicado pelo modelo orbital simples.
+
+O problema didático pode ser formulado da seguinte maneira: por que o mesmo satélite parece apresentar um intervalo aparente ligeiramente diferente em épocas distintas, mesmo que sua órbita tenha um período aproximadamente constante? Um modelo simplificado atribui ao observador o tempo de chegada
+\begin{equation}
+ t_{\mathrm{obs},i}\simeq t_{\mathrm{em},i}+\frac{D_i}{c},
+ \label{eq:chegada}
+\end{equation}
+na qual $t_{\mathrm{em},i}$ é o instante do fenômeno no sistema joviano e $D_i$ é a distância entre a Terra e Júpiter. O intervalo observado entre dois eventos separadas por $n$ revoluções torna-se
+\begin{equation}
+ t_{\mathrm{obs},n}-t_{\mathrm{obs},0}\simeq n\PIo+\frac{D_n-D_0}{c}+g,
+ \label{eq:historico}
+\end{equation}
+em que $g$ reúne efeitos geométricos e orbitais não descritos pelo modelo.
+
+Esta investigação tem como objetivos: (i) revisar criticamente o manuscrito e a Tabela 1 de Laporte; (ii) padronizar a identificação de eclipses e ocultações no Stellarium; (iii) construir um conjunto auditable de dados pareados com e sem simulação do tempo-luz; (iv) ajustar um modelo linear e comparar amostras de 3, 12 e pelo menos 24 ocorrências; (v) estimar incertezas e discutir sistemáticos; e (vi) comunicar os limites da reconstrução.
+
+\section{Fundamentação histórica e física}
+\subsection{Manuscrito e Tabela 1}
+Laporte apresenta a Figura 8 como parte do manuscrito com observações de 1668 a 1678, reproduzindo anotações relacionadas a eclipses de Io por Júpiter. O documento é dividido em nove períodos, alternando imersões e emersões, e a Tabela 1 contém a data inicial e final de cada intervalo, o número de revoluções e o período médio calculado por Kristensen e Pedersen. A separação por tipo evita misturar fenômenos cuja visibilidade e incerteza de leitura podem ser diferentes.
+
+Uma imersão corresponde à entrada de Io na sombra de Júpiter, fenômeno também chamado eclipse de entrada. Uma emersão corresponde à saída do satélite da sombra e ao reaparecimento da luz. Ocultação é o desaparecimento ou reaparecimento de Io atrás do disco de Júpiter e não é equivalente ao eclipse pela sombra. Por exemplo, podem ser observáveis apenas o início ou o fim de alguns fenômenos, dependendo da geometria relativa.
+
+Duas anotações legíveis que podem ser discutidas a partir da Figura 8 são \texttt{1676 -- Nov. 09} e \texttt{1676 -- Aug. 07}, ambas identificadas na transcrição didática usada por Laporte como referências a datas históricas com indicação de imersão ou emersão. É necessário confirmar diretamente na imagem fac-símile a grafia original, o horário e o marcador \emph{I/E}. O manuscrito é antigo, a reprodução tem resolução limitada e a caligrafia apresenta ambiguidades; por isso, uma transcrição não deve ser apresentada como leitura mecânica sem observar a imagem.
+
+\begin{table}[ht]
+\centering
+\caption{Trechos comparáveis da Tabela 1 de Laporte. Períodos médios calculados por Kristensen e Pedersen \cite{Laporte2017}.}
+\label{tab:tabela1}
+\begin{tabular}{lccccc}
+\toprule
+Intervalo & Início & Fim & Revoluções & Período médio & Tipo\\
+\midrule
+I & 19/03/1671 & 04/05/1671 & 26 & 1 d 18 h 28 min 44 s & E\\
+II & 24/10/1671 & 20/02/1672 & 71 & 1 d 18 h 28 min 17 s & I\\
+III & 07/03/1672 & 29/04/1672 & 30 & 1 d 18 h 28 min 37 s & E\\
+IV & 27/11/1672 & 24/03/1673 & 66 & 1 d 18 h 28 min 12 s & I\\
+V & 18/04/1673 & 04/08/1673 & 61 & 1 d 18 h 28 min 47 s & E\\
+VIII & 07/08/1676 & 09/11/1676 & 53 & 1 d 18 h 28 min 47 s & E\\
+IX & 09/06/1677 & 25/07/1677 & 26 & 1 d 18 h 28 min 29 s & I\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Por exemplo, os intervalos I e III são emersões com períodos médios de 28 min 44 s e 28 min 37 s, respectivamente. Já os intervalos II e IV são imersões com 28 min 17 s e 28 min 12 s. As diferenças são da ordem de dezenas de segundos, pequenas em comparação ao intervalo total. Elas não, por si só, demonstram que o período físico de Io mudou. O valor aparente resulta da divisão do tempo observado pelo número de revoluções, e o tempo recebido na Terra acumula diferentes variações geométricas e tempos de propagação ao longo do intervalo. A incerteza dos relógios, a latitude dos instrumentos, as condições observacionais e as perturbações orbitais também contribuem.
+
+\subsection{Geometria de eclipse, ocultação e trânsito}
+A distância Terra--Júpiter varia entre épocas por causa da órbita terrestre e da órbita de Júpiter. Quando a Terra se aproxima de Júpiter, a luz leva menos tempo para chegar ao observador e os eclipses sucessivos tendem a ser recebidos antecipadamente em relação à previsão baseada em $n\PIo$. Quando a Terra se afasta, ocorre o atraso correspondente. O diagrama deve representar Sol, órbitas, Júpiter e Io sem propor escalas reais.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.88]
+\draw[thick] (0,0) circle (0.24);
+\node[below] at (0,-0.28) {Sol};
+\draw[thick,orange] (5.8,0) circle (0.22);
+\node[below] at (5.8,-0.28) {Júpiter};
+\draw[->,thick,gray] (5.8,0) -- (7.0,0) node[right] {região de sombra};
+\draw[rotate=90,thick,blue] (0,0) ellipse (2.35 and 5.15);
+\fill[blue] (-5.15,0) circle (0.10); \node[left] at (-5.15,0) {Terra próxima};
+\fill[blue] (5.15,0) circle (0.10); \node[right] at (5.15,0) {Terra distante};
+\draw[thick,dashed] (5.8,0) circle (0.65);
+\fill[gray] (6.45,0) circle (0.08); \node[right] at (6.45,0) {Io};
+\draw[->,thick] (-5.15,0) -- (5.8,0);
+\end{tikzpicture}
+\caption{Esquema próprio das posições relativas do Sol, Terra, Júpiter e Io. Não está em escala.}
+\label{fig:geometria}
+\end{figure}
+
+A estimativa $\Delta D\approx 2R_\oplus$ vale apenas em uma geometria ideal em que Júpiter permanece na mesma direção e a Terra ocupa lados opostos de sua órbita. Nesse projeto, $D_n-D_0$ deve ser calculado a partir das distâncias exportadas pelo Stellarium, em UA. Eclipse é a entrada ou saída de Io da sombra, ocultação é o desaparecimento ou reaparecimento atrás do disco e trânsito é a passagem de Io diante do disco de Júpiter. Os três fenômenos não possuem o mesmo critério visual nem necessariamente a mesma geometria.
+
+\subsection{Rømer e a interpretação moderna}
+Rømer observou que a chegada dos eclipses era atrasada quando Júpiter estava em certa configuração relativa à Terra. Huygens depois utilizou distâncias astronômicas disponíveis para estimar a velocidade da luz; Rømer não apresentou uma expressão moderna como a Equação \eqref{eq:chegada}. Falchi et al. confirmaram, com observações modernas de baixa resolução, que o método pode fornecer valores da ordem de 10\% da referência e que modelos mais complexos nem sempre reduzem o erro devido a perturbações não incorporadas \cite{Falchi2026}. Esse resultado didático reforça a necessidade de separar demonstração do método, exatidão e precisão.
+
+\section{Materiais e métodos}
+\subsection{Stellarium e protocolo de coleta}
+O Stellarium 26.3.0 foi controlado por um servidor MCP local conectado à API Remote Control na porta 8090 \cite{StellariumGuide}. O estado lido pelo MCP identificou o observador como Montes Claros (latitude $-16.7350^\circ$, longitude $-43.8617^\circ$, altitude 686 m). Para cada uma das 12 épocas propostas na atividade, o script interno examinou uma janela de seis dias, de três dias antes a três dias depois da data central. A propriedade \texttt{SolarSystem.flagLightTravelTime} foi alternada para desligada e ligada.
+
+Em cada configuração, o script variou a data simulada e consultou pelo motor do Stellarium as posições aparentes de Io e Júpiter. A separação angular centro a centro foi amostrada inicialmente em passos de 60 min; cada mínimo local foi refinado em passos de 2 min. O instante registrado é o mínimo da separação, e não o primeiro contato visual nem o início de um eclipse na sombra joviana. A distância Terra--Júpiter foi obtida do campo \texttt{distance} de Júpiter e expressa em UA; a distância usada no ajuste é a média das duas configurações.
+
+Os mínimos foram pareados com o mínimo temporalmente mais próximo na outra configuração, sem reutilizar um registro e dentro de uma janela de $\pm120$ min. Um par foi aceito quando a separação ficou dentro do raio angular aparente de Júpiter nos dois modos, a geometria relativa frente/atrás foi consistente e o horário com tempo-luz foi posterior. Esses critérios identificam trânsitos e ocultações geométricas, não imersões/emersões na sombra de Júpiter. Todos os candidatos descartados, inclusive os sem par, permanecem no arquivo \texttt{dados\_roemer\_stellarium.csv} com uma razão explícita.
+
+Os horários são ISO 8601 em UTC. O CSV e o JSON guardam os registros e os dados brutos exportados pelo script do Stellarium. O procedimento foi acionado por \texttt{run\_roemer\_mcp.mjs}; \texttt{process\_roemer\_mcp.mjs} faz o pareamento e a auditoria.
+
+\subsection{Modelo e análise computacional}
+Para cada par aceito, calculou-se
+\begin{equation}
+\delta_i=t_{\mathrm{com},i}-t_{\mathrm{sem},i},\qquad
+D_i[\mathrm{km}]=D_i[\mathrm{UA}]\times149\,597\,870.7.
+\label{eq:delta}
+\end{equation}
+O ajuste por mínimos quadrados ordinários foi
+\begin{equation}
+\delta_i=a+bD_i+\varepsilon_i,
+\qquad \hat c_{\mathrm{sim}}=\frac{1}{\hat b}.
+\label{eq:ajuste}
+\end{equation}
+O intercepto foi estimado livremente. O valor de referência de $c$ não foi usado no ajuste. Os conjuntos de comparação foram definidos antes da análise: três eventos, um em cada época inicial, intermediária e final; 12 eventos, o primeiro aceito de cada época; 24 eventos, os dois primeiros aceitos de cada época; e a amostra completa, com todos os pares aceitos. O script \texttt{analyze\_roemer\_mcp.mjs} calcula inclinação, intercepto, resíduos, incerteza da inclinação e incerteza propagada de $c$.
+
+\subsection{Incertezas e repetibilidade}
+A resolução temporal do procedimento automatizado é de 2 min, definida pelo passo usado no refinamento local. Não foi feita repetição manual de seis eventos; portanto, não há uma estimativa independente de incerteza visual. A incerteza de $\hat b$ reportada é o erro-padrão OLS calculado a partir da dispersão dos resíduos, e
+\begin{equation}
+\sigma_c\simeq\frac{\sigma_b}{\hat b^2},\qquad
+e_{\%}=100\frac{|\hat c_{\mathrm{sim}}-c_{\mathrm{ref}}|}{c_{\mathrm{ref}}},\quad
+c_{\mathrm{ref}}=299\,792.458~\mathrm{km/s}.
+\label{eq:incerteza}
+\end{equation}
+Essa incerteza não incorpora os erros de modelo, o agrupamento de eventos da mesma época ou a incerteza do pareamento. O erro relativo e a incerteza estatística medem aspectos diferentes.
+
+\section{Resultados e discussão}
+\subsection{Dados coletados e ajuste completo}
+O processo MCP produziu 88 registros candidatos. Após manter pares temporais consistentes que correspondem a passagens pelo disco aparente de Júpiter, restaram 68 eventos: 31 trânsitos e 37 ocultações, distribuídos nas 12 épocas. Vinte registros foram descartados e continuam auditáveis no CSV. Na amostra aceita, as distâncias variam de 4,232 a 6,160 UA e os atrasos pareados variam de 120 a 7\,080 s.
+
+O ajuste de toda a amostra resultou em $\hat a=466.72~\mathrm{s}$ e $\hat b=(3.401\pm1.337)\times10^{-6}~\mathrm{s/km}$. Logo, $\hat c_{\mathrm{sim}}=294\,052\pm115\,605~\mathrm{km/s}$. O erro relativo em relação a $c_{\mathrm{ref}}$ é 1,91\%, mas a incerteza propagada é aproximadamente 39\% do valor estimado. A proximidade do valor de referência não deve ser interpretada sem considerar essa incerteza e a origem simulada dos dados.
+
+Há também um alerta de consistência física: para 4,232--6,160 UA, o tempo de propagação calculado com $c_{\mathrm{ref}}$ fica entre aproximadamente 2\,112 e 3\,074 s, enquanto os atrasos pareados aceitos vão de 120 a 7\,080 s. A tolerância de pareamento adotada não eliminou toda associação ambígua. Assim, os pares que passaram os filtros geométricos não devem ser tomados como validação evento a evento; o ajuste OLS é um diagnóstico da saída do simulador e a estimativa de $c$ não é confiável como resultado experimental.
+
+\begin{table}[ht]
+\centering\small
+\caption{Resultados dos ajustes em amostras definidas pela distribuição temporal. $\sigma_b$ e $\sigma_c$ são erros-padrão propagados.}
+\label{tab:resultados}
+\begin{tabular}{lrrrrrrr}\toprule
+Amostra & $N$ & $\hat a$ (s) & $\hat b$ (s/km) & $\sigma_b$ (s/km) & $\hat c$ (km/s) & $\sigma_c$ (km/s) & Erro (\%)\\\midrule
+3 eventos & 3 & $-2200.23$ & $6.226\times10^{-6}$ & $1.180\times10^{-6}$ & 160625 & 30447 & 46.42\\
+12 eventos & 12 & $-644.45$ & $4.594\times10^{-6}$ & $1.401\times10^{-6}$ & 217666 & 66380 & 27.39\\
+24 eventos & 24 & $-555.02$ & $4.699\times10^{-6}$ & $2.209\times10^{-6}$ & 212791 & 100007 & 29.02\\
+Completa & 68 & $466.72$ & $3.401\times10^{-6}$ & $1.337\times10^{-6}$ & 294052 & 115605 & 1.91\\\bottomrule
+\end{tabular}
+\end{table}
+
+\input{resultados_roemer/graficos.tex}
+
+Os gráficos mostram a associação aproximadamente linear entre atraso e distância, mas também uma dispersão ampla e resíduos grandes. A regressão completa tem menor erro relativo que as amostras menores, enquanto a incerteza continua elevada. Os eventos não são independentes em sentido estrito: vários compartilham a mesma janela de época e os mesmos modelos orbitais. 
+
+\subsection{Comparação entre amostras}
+A estimativa muda de $160\,625~\mathrm{km/s}$ com três eventos para $217\,666~\mathrm{km/s}$ com 12 e $212\,791~\mathrm{km/s}$ com 24. A amostra completa produz $294\,052~\mathrm{km/s}$, mas com incerteza de $115\,605~\mathrm{km/s}$. A sequência não converge monotonicamente: os dados ilustram a sensibilidade a cobertura temporal, seleção de eventos e resíduos, e não demonstram que uma amostra maior sempre forneça um valor mais exato. As amostras de 3, 12 e 24 foram escolhidas por época, sem usar o erro em relação ao valor de referência para selecionar registros.
+
+Os arquivos \texttt{resultados\_roemer/resumo\_regressoes.csv}, \texttt{dados\_roemer\_stellarium.csv} e \texttt{dados\_roemer\_stellarium\_mcp.json} permitem reproduzir os cálculos e rastrear os descartes.
+
+\subsection{Resíduo acumulado histórico}
+Para dois eventos do mesmo tipo separados por $n$ revoluções conhecidas, o resíduo
+\begin{equation}
+r=(t_{\mathrm{com},n}-t_{\mathrm{com},0})-n\PIo.
+\end{equation}
+Os sinais esperados são positivos quando a Terra se afasta e negativos quando se aproxima de Júpiter. O valor de $n$ precisa ser contado independentemente; calcular $n=(t_n-t_0)/\PIo$ a partir das mesmas duas datas circularmente elimina o fenômeno investigado.
+
+\subsection{Limitações}
+O critério automatizado identifica o mínimo de separação aparente, e não um contato visual marcado manualmente; assim, a incerteza não equivale à repetibilidade de uma observação humana. A busca pela separação angular não detecta imersões ou emersões na sombra de Júpiter, que exigiriam a geometria tridimensional da sombra. A classificação aqui limita-se a trânsito e ocultação do disco.
+
+Também há pareamentos descartados e resíduos altos, indicando que a mera ordem cronológica dos mínimos não basta para associar todos os registros entre os modos. A propagação de incerteza OLS não inclui erros sistemáticos, correlações entre eventos próximos nem a incerteza dos modelos orbitais. Por fim, o próprio Stellarium calcula as posições com a opção de tempo-luz: recuperar $c$ a partir dessa saída é uma verificação interna do algoritmo, não uma medida independente. Essa limitação é estrutural e não é resolvida aumentando o número de eventos.
+
+\subsection{Observação independente de $c$}
+Uma transformação desta atividade em determinação observacional exigiria horários independentes obtidos por observação óptica com relógio sincronizado, efemérides não fornecidas pela mesma configuração, distâncias calculadas por um modelo externo ou dados astrométricos independentes e controle das épocas. Uma fonte independente também permitiria comparar tempos de eclipse, ocultação ou trânsito sem usar o recurso \emph{Simulate light speed} como gerador das diferenças.
+
+\section{Conclusões}
+O Stellarium, controlado pelo MCP local, permitiu registrar 68 pares aceitos de trânsitos e ocultações de Io em 12 épocas, mantendo no CSV os candidatos descartados e suas justificativas. O ajuste completo forneceu $\hat c_{\mathrm{sim}}=294\,052\pm115\,605~\mathrm{km/s}$ e erro relativo de 1,91\%. As amostras de 3, 12 e 24 eventos produziram valores diferentes, mostrando sensibilidade ao número e à distribuição dos registros.
+
+O resultado não é uma determinação independente da velocidade da luz: os horários comparados são gerados pelo modelo de propagação do próprio Stellarium. Além disso, o intervalo dos atrasos observados excede muito a faixa esperada pelo valor de referência, o que impede tratar o ajuste como medida confiável. O procedimento permanece útil para reconstruir computacionalmente o raciocínio de Rømer e examinar rastreabilidade e limitações. Uma experiência independente exigiria horários observados, relógios e efemérides não derivados da mesma simulação.
+
+\section*{Declaração de autoria e auxílio}
+Os dados foram coletados automaticamente pelo Stellarium 26.3.0 por meio do MCP local e os cálculos foram reproduzidos com os scripts listados no apêndice. A redação e a organização deste artigo receberam auxílio de inteligência artificial, que deve ser declarado conforme as orientações da disciplina. A análise não transforma a simulação em observação independente.
+
+\begin{thebibliography}{99}
+\bibitem{Laporte2017} LAPORTE, Rafael Sobrinho. \emph{Ole Roemer e a velocidade da luz: explorando aspectos da natureza da ciência em uma proposta de ensino}. Dissertação (Mestrado) --- Universidade de São Paulo, São Carlos, 2017. doi:10.11606/D.76.2018.tde-30012018-160438.
+\bibitem{StellariumGuide} STELLARIUM. \emph{Stellarium User Guide}, versão 26.3, 2026. Seções sobre \emph{Simulate light speed}, Remote Control e scripting. Disponível em: https://stellarium.org/guide/. Acesso em: 13 dez. 2026.
+\bibitem{Goldstein1973} GOLDSTEIN JR., S. J.; TRASCO, J. D.; OGBURN III, T. J. On the velocity of light three centuries ago. \emph{The Astronomical Journal}, v. 78, p. 122--125, 1973.
+\bibitem{Falchi2026} FALCHI, Fabio; FURGONI, Riccardo; GATTILLO, Paolo; FRANCESIO, Maurizio. De mora luminis: Roemer’s discovery 350 years later. \emph{European Journal of Physics}, v. 47, 025802, 2026. doi:10.1088/1361-6404/ae3f66.
+\end{bibliography}
+
+\appendix
+\section{Arquivos e reprodução}
+O arquivo \texttt{dados\_roemer\_stellarium.csv} contém os registros aceitos e descartados, com horários UTC, tipo geométrico, distâncias, critérios e justificativas. \texttt{dados\_roemer\_stellarium\_mcp.json} conserva também os mínimos brutos obtidos nas duas configurações. A tabela completa dos 68 pares usados está na Tabela~\ref{tab:dados}.
+
+Com Stellarium aberto e o plug-in Remote Control ativo na porta 8090, execute a partir da pasta \texttt{.tools}: \texttt{node run\_roemer\_mcp.mjs}, \texttt{node process\_roemer\_mcp.mjs} e \texttt{node analyze\_roemer\_mcp.mjs}. O primeiro comando aciona a varredura via MCP; os demais pareiam e analisam os dados. O critério completo de filtragem está no CSV e no processador.
+
+\clearpage
+\input{resultados_roemer/dados_validos.tex}
+
+\section{Declaração sobre o alcance dos resultados}
+Os horários analisados não foram lidos visualmente pelo aluno: foram obtidos pelo motor de scripts do Stellarium a partir de mínimos angulares. O artigo chama esses registros de reconstrução computacional. Uma entrega observacional completa ainda requer conferência visual das passagens, capturas de tela e, para estudar eclipses na sombra joviana, um critério geométrico próprio. O CSV mantém os dados brutos para que essa conferência possa ser feita.
+
+\end{document}

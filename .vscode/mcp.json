@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "stellarium": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "stellarium-mcp"]
+    }
+  }
+}
