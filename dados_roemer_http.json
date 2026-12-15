@@ -1,0 +1,1250 @@
+{
+  "source": "Stellarium Remote Control HTTP API; coleta sem MCP",
+  "base_url": "http://127.0.0.1:8090",
+  "stellarium_version": "26.3.0",
+  "observer": {
+    "altitude": 686,
+    "landscapeKey": "",
+    "latitude": -16.735000610351562,
+    "longitude": -43.861671447753906,
+    "name": "Montes Claros",
+    "planet": "Earth",
+    "region": "South America",
+    "role": "N",
+    "state": "Minas Gerais"
+  },
+  "epochs": [
+    "2025-06-26",
+    "2025-07-24",
+    "2025-08-21",
+    "2025-09-18",
+    "2025-10-16",
+    "2025-11-13",
+    "2025-12-11",
+    "2026-01-08",
+    "2026-02-05",
+    "2026-03-05",
+    "2026-04-02",
+    "2026-04-21"
+  ],
+  "window_days": 3,
+  "coarse_minutes": 240,
+  "refine_minutes": 2,
+  "max_pair_minutes": 120,
+  "seed_json": "dados_roemer_http_sementes.json",
+  "search_method": "Refinamento local via HTTP em intervalos de ±240 min centrados em horários aproximados; horários recalculados pelo Stellarium com resolução ≤2 min.",
+  "light_time_property": "SolarSystem.flagLightTravelTime",
+  "events_by_mode": {
+    "off": {
+      "2025-06-26": [
+        {
+          "utc": "2025-06-23T15:34:00Z",
+          "sep_deg": 0.0009801342494547805,
+          "D_UA": 6.158673169505632,
+          "io_D_UA": 6.155855289066277,
+          "jupiter_diam_deg": 0.00889196008341942,
+          "seed_offset_minutes": 94.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-06-24T12:42:00Z",
+          "sep_deg": 0.000976778447653564,
+          "D_UA": 6.1591374302197615,
+          "io_D_UA": 6.161954448657064,
+          "jupiter_diam_deg": 0.008891289829220913,
+          "seed_offset_minutes": -198.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-06-26T07:13:00Z",
+          "sep_deg": 0.0009728982609437825,
+          "D_UA": 6.159632800143476,
+          "io_D_UA": 6.162450083044864,
+          "jupiter_diam_deg": 0.008890574774007452,
+          "seed_offset_minutes": -227.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2025-07-24": [
+        {
+          "utc": "2025-07-21T02:18:00Z",
+          "sep_deg": 0.0009210447537866038,
+          "D_UA": 6.100632355433932,
+          "io_D_UA": 6.1034546296009635,
+          "jupiter_diam_deg": 0.008976557313635013,
+          "seed_offset_minutes": -222.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-07-21T23:39:00Z",
+          "sep_deg": 0.000917940810782888,
+          "D_UA": 6.096284916717452,
+          "io_D_UA": 6.093472151079173,
+          "jupiter_diam_deg": 0.008982958758642804,
+          "seed_offset_minutes": 99.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-07-22T20:49:00Z",
+          "sep_deg": 0.0009179045970942423,
+          "D_UA": 6.091808394436014,
+          "io_D_UA": 6.094631104491537,
+          "jupiter_diam_deg": 0.008989559822279029,
+          "seed_offset_minutes": -191.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2025-08-21": [
+        {
+          "utc": "2025-08-18T10:22:00Z",
+          "sep_deg": 0.0008750037017678801,
+          "D_UA": 5.891106875801573,
+          "io_D_UA": 5.893933792925526,
+          "jupiter_diam_deg": 0.009295821164746379,
+          "seed_offset_minutes": -158.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-08-20T04:53:00Z",
+          "sep_deg": 0.0008726258972018541,
+          "D_UA": 5.873467778193386,
+          "io_D_UA": 5.876295014524636,
+          "jupiter_diam_deg": 0.009323738215174305,
+          "seed_offset_minutes": -187.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-08-21T02:12:00Z",
+          "sep_deg": 0.0008664880398766904,
+          "D_UA": 5.86443176900643,
+          "io_D_UA": 5.8616233328637986,
+          "jupiter_diam_deg": 0.009338104378361958,
+          "seed_offset_minutes": 2.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2025-09-18": [
+        {
+          "utc": "2025-09-15T18:20:00Z",
+          "sep_deg": 0.0008442698738790329,
+          "D_UA": 5.554293875406788,
+          "io_D_UA": 5.55712342773882,
+          "jupiter_diam_deg": 0.009859520794772121,
+          "seed_offset_minutes": -160.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-09-16T15:37:00Z",
+          "sep_deg": 0.000837757658725957,
+          "D_UA": 5.542104992966167,
+          "io_D_UA": 5.539298303293172,
+          "jupiter_diam_deg": 0.009881205071675175,
+          "seed_offset_minutes": 1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-09-17T12:50:00Z",
+          "sep_deg": 0.0008427276141043568,
+          "D_UA": 5.5298776350565655,
+          "io_D_UA": 5.5327073411168115,
+          "jupiter_diam_deg": 0.009903053842726219,
+          "seed_offset_minutes": -130.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2025-10-16": [
+        {
+          "utc": "2025-10-13T04:52:00Z",
+          "sep_deg": 0.0008272078548638955,
+          "D_UA": 5.149809067493643,
+          "io_D_UA": 5.147002367690434,
+          "jupiter_diam_deg": 0.010633923554264764,
+          "seed_offset_minutes": 0.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-10-14T02:07:00Z",
+          "sep_deg": 0.0008338608506986995,
+          "D_UA": 5.136185510873811,
+          "io_D_UA": 5.139015427720893,
+          "jupiter_diam_deg": 0.010662129673084024,
+          "seed_offset_minutes": -113.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-10-14T23:20:00Z",
+          "sep_deg": 0.0008281120113319473,
+          "D_UA": 5.122567075443205,
+          "io_D_UA": 5.119760256105448,
+          "jupiter_diam_deg": 0.010690475133773126,
+          "seed_offset_minutes": 0.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2025-11-13": [
+        {
+          "utc": "2025-11-10T12:21:00Z",
+          "sep_deg": 0.0008443955512322695,
+          "D_UA": 4.722455854440295,
+          "io_D_UA": 4.719647442237767,
+          "jupiter_diam_deg": 0.01159622823399358,
+          "seed_offset_minutes": -3.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-11-11T09:39:00Z",
+          "sep_deg": 0.0008502785332743266,
+          "D_UA": 4.709885927302243,
+          "io_D_UA": 4.712714305549608,
+          "jupiter_diam_deg": 0.011627176699673697,
+          "seed_offset_minutes": -23.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-11-12T06:49:00Z",
+          "sep_deg": 0.0008459431481727197,
+          "D_UA": 4.69749556902011,
+          "io_D_UA": 4.69468693139153,
+          "jupiter_diam_deg": 0.01165784514459486,
+          "seed_offset_minutes": -71.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2025-12-11": [
+        {
+          "utc": "2025-12-08T19:33:00Z",
+          "sep_deg": 0.0008865190221865322,
+          "D_UA": 4.382768071910007,
+          "io_D_UA": 4.379956944916426,
+          "jupiter_diam_deg": 0.012494997450112245,
+          "seed_offset_minutes": -87.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-12-09T16:51:00Z",
+          "sep_deg": 0.00089195648389961,
+          "D_UA": 4.374719287603901,
+          "io_D_UA": 4.377545019979583,
+          "jupiter_diam_deg": 0.012517986248243114,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-12-11T11:18:00Z",
+          "sep_deg": 0.000894745152084411,
+          "D_UA": 4.359208964815005,
+          "io_D_UA": 4.362034484012157,
+          "jupiter_diam_deg": 0.012562525981802906,
+          "seed_offset_minutes": 0.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2026-01-08": [
+        {
+          "utc": "2026-01-05T05:23:00Z",
+          "sep_deg": 0.0009310783904051208,
+          "D_UA": 4.234350875966747,
+          "io_D_UA": 4.237173634836151,
+          "jupiter_diam_deg": 0.012932956543183223,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-01-06T23:49:00Z",
+          "sep_deg": 0.0009323199180133107,
+          "D_UA": 4.2325499491452,
+          "io_D_UA": 4.235372531156273,
+          "jupiter_diam_deg": 0.012938459445311362,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-01-07T20:56:00Z",
+          "sep_deg": 0.0009314329403173196,
+          "D_UA": 4.232043311543479,
+          "io_D_UA": 4.229228793013031,
+          "jupiter_diam_deg": 0.01294000836849694,
+          "seed_offset_minutes": -124.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2026-02-05": [
+        {
+          "utc": "2026-02-02T12:19:00Z",
+          "sep_deg": 0.0009316753573823552,
+          "D_UA": 4.3230568233695,
+          "io_D_UA": 4.325876101138036,
+          "jupiter_diam_deg": 0.012667581786313088,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-02-03T09:26:00Z",
+          "sep_deg": 0.0009326803596742979,
+          "D_UA": 4.32963687629742,
+          "io_D_UA": 4.326819246174272,
+          "jupiter_diam_deg": 0.012648329973672288,
+          "seed_offset_minutes": -94.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-02-04T06:45:00Z",
+          "sep_deg": 0.0009299911783492165,
+          "D_UA": 4.336485289803444,
+          "io_D_UA": 4.339304381593369,
+          "jupiter_diam_deg": 0.012628355042978498,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2026-03-05": [
+        {
+          "utc": "2026-03-02T19:26:00Z",
+          "sep_deg": 0.0008752526979536305,
+          "D_UA": 4.627967123384944,
+          "io_D_UA": 4.630782558775533,
+          "jupiter_diam_deg": 0.011832987237230762,
+          "seed_offset_minutes": -2.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-03-04T13:53:00Z",
+          "sep_deg": 0.0008701281396017607,
+          "D_UA": 4.652276620068377,
+          "io_D_UA": 4.655091865296652,
+          "jupiter_diam_deg": 0.011771156442232707,
+          "seed_offset_minutes": -9.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-03-05T11:00:00Z",
+          "sep_deg": 0.0008712479744793446,
+          "D_UA": 4.664524800107188,
+          "io_D_UA": 4.661703029763442,
+          "jupiter_diam_deg": 0.011740247561148841,
+          "seed_offset_minutes": -2.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2026-04-02": [
+        {
+          "utc": "2026-03-30T05:30:00Z",
+          "sep_deg": 0.0007897082046767317,
+          "D_UA": 5.042073854457222,
+          "io_D_UA": 5.0392486833382675,
+          "jupiter_diam_deg": 0.010861141172612313,
+          "seed_offset_minutes": -2.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-03-31T02:50:00Z",
+          "sep_deg": 0.0007810819225242927,
+          "D_UA": 5.056301331628976,
+          "io_D_UA": 5.059112918458125,
+          "jupiter_diam_deg": 0.01083057997243139,
+          "seed_offset_minutes": -12.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-03-31T23:59:00Z",
+          "sep_deg": 0.0007826006061238541,
+          "D_UA": 5.07042540107346,
+          "io_D_UA": 5.067600007205786,
+          "jupiter_diam_deg": 0.01080041053877498,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2026-04-21": [
+        {
+          "utc": "2026-04-18T16:46:00Z",
+          "sep_deg": 0.000717242866626326,
+          "D_UA": 5.354194414955033,
+          "io_D_UA": 5.351366831895807,
+          "jupiter_diam_deg": 0.010227995420113848,
+          "seed_offset_minutes": 0.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-04-19T14:05:00Z",
+          "sep_deg": 0.0007080479552848475,
+          "D_UA": 5.368237143449159,
+          "io_D_UA": 5.3710465494435535,
+          "jupiter_diam_deg": 0.010201240089057125,
+          "seed_offset_minutes": -115.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-04-20T11:15:00Z",
+          "sep_deg": 0.0007098608018740741,
+          "D_UA": 5.382140737205859,
+          "io_D_UA": 5.379312965150139,
+          "jupiter_diam_deg": 0.010174887397035178,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        }
+      ]
+    },
+    "on": {
+      "2025-06-26": [
+        {
+          "utc": "2025-06-23T16:25:00Z",
+          "sep_deg": 0.0009799301713364844,
+          "D_UA": 6.158675488914554,
+          "io_D_UA": 6.155857606419159,
+          "jupiter_diam_deg": 0.008891956734632571,
+          "seed_offset_minutes": 85.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-06-24T13:34:00Z",
+          "sep_deg": 0.0009771364625096315,
+          "D_UA": 6.159133964921759,
+          "io_D_UA": 6.161951002316629,
+          "jupiter_diam_deg": 0.008891294831704855,
+          "seed_offset_minutes": -206.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-06-26T08:04:00Z",
+          "sep_deg": 0.0009725330572990403,
+          "D_UA": 6.1596250035922715,
+          "io_D_UA": 6.162442285635239,
+          "jupiter_diam_deg": 0.00889058602726088,
+          "seed_offset_minutes": -236.0,
+          "near_seed_bracket_edge": true
+        }
+      ],
+      "2025-07-24": [
+        {
+          "utc": "2025-07-21T03:09:00Z",
+          "sep_deg": 0.0009208279023553335,
+          "D_UA": 6.100629467708929,
+          "io_D_UA": 6.1034518413815,
+          "jupiter_diam_deg": 0.008976561562676694,
+          "seed_offset_minutes": -231.0,
+          "near_seed_bracket_edge": true
+        },
+        {
+          "utc": "2025-07-22T00:30:00Z",
+          "sep_deg": 0.0009171693393774241,
+          "D_UA": 6.096287412709173,
+          "io_D_UA": 6.0934745579911125,
+          "jupiter_diam_deg": 0.008982955080766566,
+          "seed_offset_minutes": 90.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-07-22T21:39:00Z",
+          "sep_deg": 0.0009178992079268863,
+          "D_UA": 6.091818395123062,
+          "io_D_UA": 6.094641185158208,
+          "jupiter_diam_deg": 0.008989545064489436,
+          "seed_offset_minutes": -201.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2025-08-21": [
+        {
+          "utc": "2025-08-18T11:11:00Z",
+          "sep_deg": 0.0008750592916141944,
+          "D_UA": 5.891104040555735,
+          "io_D_UA": 5.8939311397416345,
+          "jupiter_diam_deg": 0.009295825638600173,
+          "seed_offset_minutes": -169.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-08-20T05:41:00Z",
+          "sep_deg": 0.000872682911085674,
+          "D_UA": 5.873466117607128,
+          "io_D_UA": 5.87629352671133,
+          "jupiter_diam_deg": 0.009323740851244927,
+          "seed_offset_minutes": -199.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-08-21T03:01:00Z",
+          "sep_deg": 0.00086661556897221,
+          "D_UA": 5.864425241545058,
+          "io_D_UA": 5.8616166231963165,
+          "jupiter_diam_deg": 0.009338114772239076,
+          "seed_offset_minutes": 3.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2025-09-18": [
+        {
+          "utc": "2025-09-15T19:06:00Z",
+          "sep_deg": 0.000844724673315064,
+          "D_UA": 5.554302394877459,
+          "io_D_UA": 5.557132195083768,
+          "jupiter_diam_deg": 0.00985950567173923,
+          "seed_offset_minutes": -174.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-09-16T16:23:00Z",
+          "sep_deg": 0.0008375692826469912,
+          "D_UA": 5.5421134016548566,
+          "io_D_UA": 5.539306460878538,
+          "jupiter_diam_deg": 0.009881190079564605,
+          "seed_offset_minutes": 1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-09-17T13:36:00Z",
+          "sep_deg": 0.000843093501304307,
+          "D_UA": 5.529882301837632,
+          "io_D_UA": 5.5327122617699,
+          "jupiter_diam_deg": 0.009903045485336057,
+          "seed_offset_minutes": -144.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2025-10-16": [
+        {
+          "utc": "2025-10-13T05:35:00Z",
+          "sep_deg": 0.000827766500090615,
+          "D_UA": 5.149801128936305,
+          "io_D_UA": 5.146994149752773,
+          "jupiter_diam_deg": 0.010633939946744641,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-10-14T02:50:00Z",
+          "sep_deg": 0.0008334767665258692,
+          "D_UA": 5.136175393633603,
+          "io_D_UA": 5.139005591802907,
+          "jupiter_diam_deg": 0.010662150675350915,
+          "seed_offset_minutes": -130.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-10-15T00:03:00Z",
+          "sep_deg": 0.000827734858662566,
+          "D_UA": 5.122558198418973,
+          "io_D_UA": 5.119751095359574,
+          "jupiter_diam_deg": 0.01069049365959608,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2025-11-13": [
+        {
+          "utc": "2025-11-10T13:01:00Z",
+          "sep_deg": 0.0008447928837229159,
+          "D_UA": 4.722455180605113,
+          "io_D_UA": 4.719646500225339,
+          "jupiter_diam_deg": 0.011596229888630035,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-11-11T10:18:00Z",
+          "sep_deg": 0.0008499812884437644,
+          "D_UA": 4.709891610130681,
+          "io_D_UA": 4.712720249538267,
+          "jupiter_diam_deg": 0.011627162670635363,
+          "seed_offset_minutes": -2.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-11-12T07:28:00Z",
+          "sep_deg": 0.0008459199028367979,
+          "D_UA": 4.6974958300748,
+          "io_D_UA": 4.694686939183719,
+          "jupiter_diam_deg": 0.011657844496731566,
+          "seed_offset_minutes": -92.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2025-12-11": [
+        {
+          "utc": "2025-12-08T20:09:00Z",
+          "sep_deg": 0.0008866859059528567,
+          "D_UA": 4.382767311098818,
+          "io_D_UA": 4.379956025667088,
+          "jupiter_diam_deg": 0.012494999619137685,
+          "seed_offset_minutes": -111.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-12-09T17:28:00Z",
+          "sep_deg": 0.0008925218414848378,
+          "D_UA": 4.374715661417157,
+          "io_D_UA": 4.377541546495716,
+          "jupiter_diam_deg": 0.012517996624358717,
+          "seed_offset_minutes": 0.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2025-12-11T11:54:00Z",
+          "sep_deg": 0.00089473482699715,
+          "D_UA": 4.359216203323055,
+          "io_D_UA": 4.362041886810332,
+          "jupiter_diam_deg": 0.012562505121643539,
+          "seed_offset_minutes": 0.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2026-01-08": [
+        {
+          "utc": "2026-01-05T05:59:00Z",
+          "sep_deg": 0.0009311270332943416,
+          "D_UA": 4.234353331516344,
+          "io_D_UA": 4.23717610001058,
+          "jupiter_diam_deg": 0.012932949043214877,
+          "seed_offset_minutes": 1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-01-07T00:25:00Z",
+          "sep_deg": 0.0009333490211166648,
+          "D_UA": 4.23254492088862,
+          "io_D_UA": 4.235367500381674,
+          "jupiter_diam_deg": 0.01293847481618031,
+          "seed_offset_minutes": 1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-01-07T21:31:00Z",
+          "sep_deg": 0.000931639066119291,
+          "D_UA": 4.232037359847636,
+          "io_D_UA": 4.229222831901542,
+          "jupiter_diam_deg": 0.012940026566586138,
+          "seed_offset_minutes": -149.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2026-02-05": [
+        {
+          "utc": "2026-02-02T12:55:00Z",
+          "sep_deg": 0.0009317512986620405,
+          "D_UA": 4.323057960073522,
+          "io_D_UA": 4.325877112569931,
+          "jupiter_diam_deg": 0.012667578455501614,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-02-03T10:01:00Z",
+          "sep_deg": 0.0009327272495132296,
+          "D_UA": 4.329635928118735,
+          "io_D_UA": 4.326818455641135,
+          "jupiter_diam_deg": 0.012648332743622691,
+          "seed_offset_minutes": -119.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-02-04T07:21:00Z",
+          "sep_deg": 0.0009302357997260361,
+          "D_UA": 4.336490617473973,
+          "io_D_UA": 4.339309578060973,
+          "jupiter_diam_deg": 0.012628339528194683,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2026-03-05": [
+        {
+          "utc": "2026-03-02T20:04:00Z",
+          "sep_deg": 0.0008754041147937529,
+          "D_UA": 4.627957249418632,
+          "io_D_UA": 4.630772464123736,
+          "jupiter_diam_deg": 0.011833012483470136,
+          "seed_offset_minutes": -2.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-03-04T14:32:00Z",
+          "sep_deg": 0.0008705946798683583,
+          "D_UA": 4.65227477478813,
+          "io_D_UA": 4.655089772312916,
+          "jupiter_diam_deg": 0.011771161111149174,
+          "seed_offset_minutes": -2.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-03-05T11:39:00Z",
+          "sep_deg": 0.0008708216057545069,
+          "D_UA": 4.664526221017121,
+          "io_D_UA": 4.661704685666565,
+          "jupiter_diam_deg": 0.01174024398482973,
+          "seed_offset_minutes": -81.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2026-04-02": [
+        {
+          "utc": "2026-03-30T06:12:00Z",
+          "sep_deg": 0.000789473059580151,
+          "D_UA": 5.042080072382325,
+          "io_D_UA": 5.039255177687973,
+          "jupiter_diam_deg": 0.010861127778584258,
+          "seed_offset_minutes": -2.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-03-31T03:32:00Z",
+          "sep_deg": 0.000781074827778016,
+          "D_UA": 5.056307397028984,
+          "io_D_UA": 5.059118707757668,
+          "jupiter_diam_deg": 0.010830566980381203,
+          "seed_offset_minutes": -88.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-04-01T00:41:00Z",
+          "sep_deg": 0.0007824881582798965,
+          "D_UA": 5.070427997037441,
+          "io_D_UA": 5.067602885928948,
+          "jupiter_diam_deg": 0.010800405009167503,
+          "seed_offset_minutes": -1.0,
+          "near_seed_bracket_edge": false
+        }
+      ],
+      "2026-04-21": [
+        {
+          "utc": "2026-04-18T17:31:00Z",
+          "sep_deg": 0.0007166502845769453,
+          "D_UA": 5.354194192057219,
+          "io_D_UA": 5.351366876293468,
+          "jupiter_diam_deg": 0.010227995845910472,
+          "seed_offset_minutes": 1.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-04-19T14:49:00Z",
+          "sep_deg": 0.0007081902708314583,
+          "D_UA": 5.368222990385619,
+          "io_D_UA": 5.371032135126304,
+          "jupiter_diam_deg": 0.010201266984139288,
+          "seed_offset_minutes": -131.0,
+          "near_seed_bracket_edge": false
+        },
+        {
+          "utc": "2026-04-20T12:00:00Z",
+          "sep_deg": 0.0007101290402304467,
+          "D_UA": 5.382137787964414,
+          "io_D_UA": 5.379310284499645,
+          "jupiter_diam_deg": 0.01017489297255194,
+          "seed_offset_minutes": 0.0,
+          "near_seed_bracket_edge": false
+        }
+      ]
+    }
+  },
+  "paired_records": [
+    {
+      "id": "H001",
+      "epoca": "2025-06-26",
+      "tipo_evento": "transito",
+      "t_sem": "2025-06-23T15:34:00Z",
+      "t_com": "2025-06-23T16:25:00Z",
+      "delta_s": 3060.0,
+      "D_UA": 6.158674329210093,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00098013°, Io=6.15585529 UA, Júpiter=6.15867317 UA; ON: sep=0.00097993°, Io=6.15585761 UA, Júpiter=6.15867549 UA; D médio=6.15867433 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=94.0 min, ON=85.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H002",
+      "epoca": "2025-06-26",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-06-24T12:42:00Z",
+      "t_com": "2025-06-24T13:34:00Z",
+      "delta_s": 3120.0,
+      "D_UA": 6.15913569757076,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00097678°, Io=6.16195445 UA, Júpiter=6.15913743 UA; ON: sep=0.00097714°, Io=6.16195100 UA, Júpiter=6.15913396 UA; D médio=6.15913570 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-198.0 min, ON=-206.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H003",
+      "epoca": "2025-06-26",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-06-26T07:13:00Z",
+      "t_com": "2025-06-26T08:04:00Z",
+      "delta_s": 3060.0,
+      "D_UA": 6.159628901867874,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00097290°, Io=6.16245008 UA, Júpiter=6.15963280 UA; ON: sep=0.00097253°, Io=6.16244229 UA, Júpiter=6.15962500 UA; D médio=6.15962890 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-227.0 min, ON=-236.0 min.",
+      "descartado": "sim",
+      "justificativa": "mínimo a menos de 10 min da borda do intervalo de busca; refinamento inconclusivo"
+    },
+    {
+      "id": "H004",
+      "epoca": "2025-07-24",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-07-21T02:18:00Z",
+      "t_com": "2025-07-21T03:09:00Z",
+      "delta_s": 3060.0,
+      "D_UA": 6.100630911571431,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00092104°, Io=6.10345463 UA, Júpiter=6.10063236 UA; ON: sep=0.00092083°, Io=6.10345184 UA, Júpiter=6.10062947 UA; D médio=6.10063091 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-222.0 min, ON=-231.0 min.",
+      "descartado": "sim",
+      "justificativa": "mínimo a menos de 10 min da borda do intervalo de busca; refinamento inconclusivo"
+    },
+    {
+      "id": "H005",
+      "epoca": "2025-07-24",
+      "tipo_evento": "transito",
+      "t_sem": "2025-07-21T23:39:00Z",
+      "t_com": "2025-07-22T00:30:00Z",
+      "delta_s": 3060.0,
+      "D_UA": 6.096286164713312,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00091794°, Io=6.09347215 UA, Júpiter=6.09628492 UA; ON: sep=0.00091717°, Io=6.09347456 UA, Júpiter=6.09628741 UA; D médio=6.09628616 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=99.0 min, ON=90.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H006",
+      "epoca": "2025-07-24",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-07-22T20:49:00Z",
+      "t_com": "2025-07-22T21:39:00Z",
+      "delta_s": 3000.0,
+      "D_UA": 6.091813394779538,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00091790°, Io=6.09463110 UA, Júpiter=6.09180839 UA; ON: sep=0.00091790°, Io=6.09464119 UA, Júpiter=6.09181840 UA; D médio=6.09181339 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-191.0 min, ON=-201.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H007",
+      "epoca": "2025-08-21",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-08-18T10:22:00Z",
+      "t_com": "2025-08-18T11:11:00Z",
+      "delta_s": 2940.0,
+      "D_UA": 5.891105458178654,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00087500°, Io=5.89393379 UA, Júpiter=5.89110688 UA; ON: sep=0.00087506°, Io=5.89393114 UA, Júpiter=5.89110404 UA; D médio=5.89110546 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-158.0 min, ON=-169.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H008",
+      "epoca": "2025-08-21",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-08-20T04:53:00Z",
+      "t_com": "2025-08-20T05:41:00Z",
+      "delta_s": 2880.0,
+      "D_UA": 5.873466947900257,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00087263°, Io=5.87629501 UA, Júpiter=5.87346778 UA; ON: sep=0.00087268°, Io=5.87629353 UA, Júpiter=5.87346612 UA; D médio=5.87346695 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-187.0 min, ON=-199.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H009",
+      "epoca": "2025-08-21",
+      "tipo_evento": "transito",
+      "t_sem": "2025-08-21T02:12:00Z",
+      "t_com": "2025-08-21T03:01:00Z",
+      "delta_s": 2940.0,
+      "D_UA": 5.864428505275744,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00086649°, Io=5.86162333 UA, Júpiter=5.86443177 UA; ON: sep=0.00086662°, Io=5.86161662 UA, Júpiter=5.86442524 UA; D médio=5.86442851 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=2.0 min, ON=3.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H010",
+      "epoca": "2025-09-18",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-09-15T18:20:00Z",
+      "t_com": "2025-09-15T19:06:00Z",
+      "delta_s": 2760.0,
+      "D_UA": 5.5542981351421234,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00084427°, Io=5.55712343 UA, Júpiter=5.55429388 UA; ON: sep=0.00084472°, Io=5.55713220 UA, Júpiter=5.55430239 UA; D médio=5.55429814 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-160.0 min, ON=-174.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H011",
+      "epoca": "2025-09-18",
+      "tipo_evento": "transito",
+      "t_sem": "2025-09-16T15:37:00Z",
+      "t_com": "2025-09-16T16:23:00Z",
+      "delta_s": 2760.0,
+      "D_UA": 5.542109197310512,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00083776°, Io=5.53929830 UA, Júpiter=5.54210499 UA; ON: sep=0.00083757°, Io=5.53930646 UA, Júpiter=5.54211340 UA; D médio=5.54210920 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=1.0 min, ON=1.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H012",
+      "epoca": "2025-09-18",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-09-17T12:50:00Z",
+      "t_com": "2025-09-17T13:36:00Z",
+      "delta_s": 2760.0,
+      "D_UA": 5.529879968447099,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00084273°, Io=5.53270734 UA, Júpiter=5.52987764 UA; ON: sep=0.00084309°, Io=5.53271226 UA, Júpiter=5.52988230 UA; D médio=5.52987997 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-130.0 min, ON=-144.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H013",
+      "epoca": "2025-10-16",
+      "tipo_evento": "transito",
+      "t_sem": "2025-10-13T04:52:00Z",
+      "t_com": "2025-10-13T05:35:00Z",
+      "delta_s": 2580.0,
+      "D_UA": 5.149805098214975,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00082721°, Io=5.14700237 UA, Júpiter=5.14980907 UA; ON: sep=0.00082777°, Io=5.14699415 UA, Júpiter=5.14980113 UA; D médio=5.14980510 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=0.0 min, ON=-1.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H014",
+      "epoca": "2025-10-16",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-10-14T02:07:00Z",
+      "t_com": "2025-10-14T02:50:00Z",
+      "delta_s": 2580.0,
+      "D_UA": 5.136180452253707,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00083386°, Io=5.13901543 UA, Júpiter=5.13618551 UA; ON: sep=0.00083348°, Io=5.13900559 UA, Júpiter=5.13617539 UA; D médio=5.13618045 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-113.0 min, ON=-130.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H015",
+      "epoca": "2025-10-16",
+      "tipo_evento": "transito",
+      "t_sem": "2025-10-14T23:20:00Z",
+      "t_com": "2025-10-15T00:03:00Z",
+      "delta_s": 2580.0,
+      "D_UA": 5.1225626369310895,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00082811°, Io=5.11976026 UA, Júpiter=5.12256708 UA; ON: sep=0.00082773°, Io=5.11975110 UA, Júpiter=5.12255820 UA; D médio=5.12256264 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=0.0 min, ON=-1.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H016",
+      "epoca": "2025-11-13",
+      "tipo_evento": "transito",
+      "t_sem": "2025-11-10T12:21:00Z",
+      "t_com": "2025-11-10T13:01:00Z",
+      "delta_s": 2400.0,
+      "D_UA": 4.722455517522704,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00084440°, Io=4.71964744 UA, Júpiter=4.72245585 UA; ON: sep=0.00084479°, Io=4.71964650 UA, Júpiter=4.72245518 UA; D médio=4.72245552 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=-3.0 min, ON=-1.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H017",
+      "epoca": "2025-11-13",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-11-11T09:39:00Z",
+      "t_com": "2025-11-11T10:18:00Z",
+      "delta_s": 2340.0,
+      "D_UA": 4.709888768716462,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00085028°, Io=4.71271431 UA, Júpiter=4.70988593 UA; ON: sep=0.00084998°, Io=4.71272025 UA, Júpiter=4.70989161 UA; D médio=4.70988877 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-23.0 min, ON=-2.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H018",
+      "epoca": "2025-11-13",
+      "tipo_evento": "transito",
+      "t_sem": "2025-11-12T06:49:00Z",
+      "t_com": "2025-11-12T07:28:00Z",
+      "delta_s": 2340.0,
+      "D_UA": 4.697495699547455,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00084594°, Io=4.69468693 UA, Júpiter=4.69749557 UA; ON: sep=0.00084592°, Io=4.69468694 UA, Júpiter=4.69749583 UA; D médio=4.69749570 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=-71.0 min, ON=-92.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H019",
+      "epoca": "2025-12-11",
+      "tipo_evento": "transito",
+      "t_sem": "2025-12-08T19:33:00Z",
+      "t_com": "2025-12-08T20:09:00Z",
+      "delta_s": 2160.0,
+      "D_UA": 4.382767691504412,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00088652°, Io=4.37995694 UA, Júpiter=4.38276807 UA; ON: sep=0.00088669°, Io=4.37995603 UA, Júpiter=4.38276731 UA; D médio=4.38276769 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=-87.0 min, ON=-111.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H020",
+      "epoca": "2025-12-11",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-12-09T16:51:00Z",
+      "t_com": "2025-12-09T17:28:00Z",
+      "delta_s": 2220.0,
+      "D_UA": 4.374717474510529,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00089196°, Io=4.37754502 UA, Júpiter=4.37471929 UA; ON: sep=0.00089252°, Io=4.37754155 UA, Júpiter=4.37471566 UA; D médio=4.37471747 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-1.0 min, ON=0.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H021",
+      "epoca": "2025-12-11",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2025-12-11T11:18:00Z",
+      "t_com": "2025-12-11T11:54:00Z",
+      "delta_s": 2160.0,
+      "D_UA": 4.359212584069031,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00089475°, Io=4.36203448 UA, Júpiter=4.35920896 UA; ON: sep=0.00089473°, Io=4.36204189 UA, Júpiter=4.35921620 UA; D médio=4.35921258 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=0.0 min, ON=0.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H022",
+      "epoca": "2026-01-08",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2026-01-05T05:23:00Z",
+      "t_com": "2026-01-05T05:59:00Z",
+      "delta_s": 2160.0,
+      "D_UA": 4.2343521037415455,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00093108°, Io=4.23717363 UA, Júpiter=4.23435088 UA; ON: sep=0.00093113°, Io=4.23717610 UA, Júpiter=4.23435333 UA; D médio=4.23435210 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-1.0 min, ON=1.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H023",
+      "epoca": "2026-01-08",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2026-01-06T23:49:00Z",
+      "t_com": "2026-01-07T00:25:00Z",
+      "delta_s": 2160.0,
+      "D_UA": 4.23254743501691,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00093232°, Io=4.23537253 UA, Júpiter=4.23254995 UA; ON: sep=0.00093335°, Io=4.23536750 UA, Júpiter=4.23254492 UA; D médio=4.23254744 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-1.0 min, ON=1.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H024",
+      "epoca": "2026-01-08",
+      "tipo_evento": "transito",
+      "t_sem": "2026-01-07T20:56:00Z",
+      "t_com": "2026-01-07T21:31:00Z",
+      "delta_s": 2100.0,
+      "D_UA": 4.232040335695558,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00093143°, Io=4.22922879 UA, Júpiter=4.23204331 UA; ON: sep=0.00093164°, Io=4.22922283 UA, Júpiter=4.23203736 UA; D médio=4.23204034 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=-124.0 min, ON=-149.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H025",
+      "epoca": "2026-02-05",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2026-02-02T12:19:00Z",
+      "t_com": "2026-02-02T12:55:00Z",
+      "delta_s": 2160.0,
+      "D_UA": 4.323057391721511,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00093168°, Io=4.32587610 UA, Júpiter=4.32305682 UA; ON: sep=0.00093175°, Io=4.32587711 UA, Júpiter=4.32305796 UA; D médio=4.32305739 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-1.0 min, ON=-1.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H026",
+      "epoca": "2026-02-05",
+      "tipo_evento": "transito",
+      "t_sem": "2026-02-03T09:26:00Z",
+      "t_com": "2026-02-03T10:01:00Z",
+      "delta_s": 2100.0,
+      "D_UA": 4.329636402208077,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00093268°, Io=4.32681925 UA, Júpiter=4.32963688 UA; ON: sep=0.00093273°, Io=4.32681846 UA, Júpiter=4.32963593 UA; D médio=4.32963640 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=-94.0 min, ON=-119.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H027",
+      "epoca": "2026-02-05",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2026-02-04T06:45:00Z",
+      "t_com": "2026-02-04T07:21:00Z",
+      "delta_s": 2160.0,
+      "D_UA": 4.336487953638708,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00092999°, Io=4.33930438 UA, Júpiter=4.33648529 UA; ON: sep=0.00093024°, Io=4.33930958 UA, Júpiter=4.33649062 UA; D médio=4.33648795 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-1.0 min, ON=-1.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H028",
+      "epoca": "2026-03-05",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2026-03-02T19:26:00Z",
+      "t_com": "2026-03-02T20:04:00Z",
+      "delta_s": 2280.0,
+      "D_UA": 4.627962186401788,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00087525°, Io=4.63078256 UA, Júpiter=4.62796712 UA; ON: sep=0.00087540°, Io=4.63077246 UA, Júpiter=4.62795725 UA; D médio=4.62796219 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-2.0 min, ON=-2.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H029",
+      "epoca": "2026-03-05",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2026-03-04T13:53:00Z",
+      "t_com": "2026-03-04T14:32:00Z",
+      "delta_s": 2340.0,
+      "D_UA": 4.652275697428253,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00087013°, Io=4.65509187 UA, Júpiter=4.65227662 UA; ON: sep=0.00087059°, Io=4.65508977 UA, Júpiter=4.65227477 UA; D médio=4.65227570 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-9.0 min, ON=-2.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H030",
+      "epoca": "2026-03-05",
+      "tipo_evento": "transito",
+      "t_sem": "2026-03-05T11:00:00Z",
+      "t_com": "2026-03-05T11:39:00Z",
+      "delta_s": 2340.0,
+      "D_UA": 4.664525510562155,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00087125°, Io=4.66170303 UA, Júpiter=4.66452480 UA; ON: sep=0.00087082°, Io=4.66170469 UA, Júpiter=4.66452622 UA; D médio=4.66452551 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=-2.0 min, ON=-81.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H031",
+      "epoca": "2026-04-02",
+      "tipo_evento": "transito",
+      "t_sem": "2026-03-30T05:30:00Z",
+      "t_com": "2026-03-30T06:12:00Z",
+      "delta_s": 2520.0,
+      "D_UA": 5.042076963419774,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00078971°, Io=5.03924868 UA, Júpiter=5.04207385 UA; ON: sep=0.00078947°, Io=5.03925518 UA, Júpiter=5.04208007 UA; D médio=5.04207696 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=-2.0 min, ON=-2.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H032",
+      "epoca": "2026-04-02",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2026-03-31T02:50:00Z",
+      "t_com": "2026-03-31T03:32:00Z",
+      "delta_s": 2520.0,
+      "D_UA": 5.05630436432898,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00078108°, Io=5.05911292 UA, Júpiter=5.05630133 UA; ON: sep=0.00078107°, Io=5.05911871 UA, Júpiter=5.05630740 UA; D médio=5.05630436 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-12.0 min, ON=-88.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H033",
+      "epoca": "2026-04-02",
+      "tipo_evento": "transito",
+      "t_sem": "2026-03-31T23:59:00Z",
+      "t_com": "2026-04-01T00:41:00Z",
+      "delta_s": 2520.0,
+      "D_UA": 5.07042669905545,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00078260°, Io=5.06760001 UA, Júpiter=5.07042540 UA; ON: sep=0.00078249°, Io=5.06760289 UA, Júpiter=5.07042800 UA; D médio=5.07042670 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=-1.0 min, ON=-1.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H034",
+      "epoca": "2026-04-21",
+      "tipo_evento": "transito",
+      "t_sem": "2026-04-18T16:46:00Z",
+      "t_com": "2026-04-18T17:31:00Z",
+      "delta_s": 2700.0,
+      "D_UA": 5.354194303506126,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00071724°, Io=5.35136683 UA, Júpiter=5.35419441 UA; ON: sep=0.00071665°, Io=5.35136688 UA, Júpiter=5.35419419 UA; D médio=5.35419430 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=0.0 min, ON=1.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H035",
+      "epoca": "2026-04-21",
+      "tipo_evento": "ocultacao",
+      "t_sem": "2026-04-19T14:05:00Z",
+      "t_com": "2026-04-19T14:49:00Z",
+      "delta_s": 2640.0,
+      "D_UA": 5.3682300669173895,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00070805°, Io=5.37104655 UA, Júpiter=5.36823714 UA; ON: sep=0.00070819°, Io=5.37103214 UA, Júpiter=5.36822299 UA; D médio=5.36823007 UA; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra; Io atrás de Júpiter; evento é ocultação, não eclipse na sombra. Deslocamento dos centros: OFF=-115.0 min, ON=-131.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    },
+    {
+      "id": "H036",
+      "epoca": "2026-04-21",
+      "tipo_evento": "transito",
+      "t_sem": "2026-04-20T11:15:00Z",
+      "t_com": "2026-04-20T12:00:00Z",
+      "delta_s": 2700.0,
+      "D_UA": 5.382139262585136,
+      "versao": "26.3.0",
+      "criterio": "Mínimo local refinado pela API HTTP em intervalo ±240 min centrado em horários aproximados, resolução final ≤2 min. Pareamento pelo evento mais próximo até ±120 min.",
+      "evidencia": "OFF: sep=0.00070986°, Io=5.37931297 UA, Júpiter=5.38214074 UA; ON: sep=0.00071013°, Io=5.37931028 UA, Júpiter=5.38213779 UA; D médio=5.38213926 UA; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra; Io à frente de Júpiter; evento é trânsito, não eclipse na sombra. Deslocamento dos centros: OFF=-1.0 min, ON=0.0 min.",
+      "descartado": "nao",
+      "justificativa": ""
+    }
+  ],
+  "note": "Os mínimos angulares classificam trânsito/ocultação aparente; não identificam imersão/emersão na sombra de Júpiter. A simulação não é observação independente de c. Um mínimo próximo à borda do intervalo de busca foi excluído por refinamento inconclusivo.",
+  "candidate_count": 36,
+  "accepted_count": 34,
+  "rejected_count": 2,
+  "excluded_near_refinement_edge": 2
+}

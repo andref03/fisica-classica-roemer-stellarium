@@ -1,35 +1,65 @@
-# Reconstrução de Roemer com Io e Stellarium
+# Reconstrução de Rømer com Io e Stellarium
 
-## Coleta reproduzível
+## Coleta por HTTP, sem MCP
 
-O projeto usa o Stellarium instalado localmente, com o plugin **Remote Control** ativo na porta `8090`, e o servidor MCP configurado em `.vscode/mcp.json`. O local registrado na sessão foi Montes Claros (MG). A coleta percorre 12 janelas entre junho de 2025 e abril de 2026, procura mínimos da separação angular Io-Júpiter e compara os modos com tempo-luz desligado e ligado.
+O coletor recomendado nesta branch é `coletar_roemer_http.py`. Ele controla o Stellarium diretamente pela API HTTP local do plugin **Remote Control**: define a data simulada, confirma o horário pela API de estado, consulta Io e Júpiter e grava os mínimos encontrados. O código de coleta usa apenas a biblioteca padrão do Python.
 
-Com o Stellarium aberto, execute no PowerShell, a partir da raiz do projeto:
+### Preparação
+
+1. Abra o Stellarium e habilite o plugin **Remote Control** em `Configurações > Plugins`; configure-o para iniciar com o programa e use a porta `8090`.
+2. Confira que `http://127.0.0.1:8090/api/main/status` responde enquanto o Stellarium está aberto.
+3. Na raiz do projeto, execute:
 
 ```powershell
-Set-Location .tools
-node run_roemer_mcp.mjs
-node process_roemer_mcp.mjs
-node analyze_roemer_mcp.mjs
+python coletar_roemer_http.py --stellarium-version 26.3.0
 ```
 
-O primeiro script aciona a varredura interna pelo MCP e salva as saidas brutas no diretorio de dados do Stellarium. O processador pareia os eventos, preserva descartes no CSV e grava o JSON auditável. O analisador calcula as regressões e gera os gráficos e tabelas TeX.
+Para acelerar uma nova coleta usando apenas os horários aproximados do arquivo bruto anterior como centros de busca, acrescente `--seed-json dados_roemer_stellarium_mcp.json`. Cada mínimo final ainda é localizado novamente por consultas HTTP ao Stellarium; os horários aproximados servem só para delimitar a busca local. Sem `--seed-json`, o coletor faz a varredura completa.
 
-## Arquivos de resultado
+O coletor examina as 12 épocas configuradas no código, com uma janela de ±3 dias em cada uma. A coleta pode levar alguns minutos, pois o programa espera a API confirmar cada instante antes de consultar as posições. Os resultados ficam em arquivos separados dos dados existentes:
 
-- `artigo_roemer.tex`: artigo em LaTeX, com resultados, gráficos e a tabela dos 68 pares aceitos.
-- `dados_roemer_stellarium.csv`: 88 registros, aceitos e descartados, com timestamps UTC e razões de descarte.
-- `dados_roemer_stellarium_mcp.json`: mínimos brutos nos dois modos e metadados do observador e da versão.
-- `resultados_roemer/resumo_regressoes.csv`: ajustes para 3, 12, 24 e 68 eventos.
-- `resultados_roemer/graficos.tex` e `resultados_roemer/dados_validos.tex`: figuras TikZ e tabela longa usadas pelo artigo.
-- `.tools/scan_roemer.ssc`: script executado pelo motor interno do Stellarium via ferramenta MCP.
+- `dados_roemer_http.csv`: registros pareados, aceitos e descartados, compatíveis com `analise_roemer.py`;
+- `dados_roemer_http.json`: mínimos brutos dos dois modos, metadados do observador e critérios usados.
 
-## Interpretação e limites
+Se os arquivos de saída já existirem, o programa para para evitar substituí-los por acidente. Para substituí-los explicitamente, passe `--force`. Também é possível mudar as épocas e a resolução da busca; veja `python coletar_roemer_http.py --help`.
 
-Os horários marcam mínimos de separação centro a centro, não contatos visuais nem imersoes/emersoes na sombra joviana. O classificador separa trânsitos e ocultações pela separação aparente e distância relativa. O Stellarium já inclui um modelo de propagação da luz; portanto, a estimativa recuperada e uma verificação computacional do modelo, nao uma medida independente de `c`.
+O coletor preserva o estado inicial de tempo-luz, horário e taxa de simulação e tenta restaurá-lo ao terminar. Se uma coleta for interrompida pelo usuário, confira o estado do Stellarium antes de iniciar outra.
 
-Os registros descartados permanecem no CSV para auditoria. A atividade também pede capturas de tela e conferencia visual; esses materiais devem ser produzidos antes de uma entrega que exija evidência visual manual.
+### Análise
 
-## Compilação LaTeX
+Com pandas, NumPy e Matplotlib disponíveis no ambiente Python, execute:
 
-Compile `artigo_roemer.tex` a partir da raiz do projeto com uma distribuicao LaTeX que inclua TikZ e longtable, por exemplo `pdflatex artigo_roemer.tex`.
+```powershell
+python analise_roemer.py dados_roemer_http.csv --saida resultados_roemer_http
+```
+
+O analisador gera ajustes para 3, 12, 24 e todos os eventos aceitos, além de gráficos de ajuste e resíduos. Os subconjuntos são escolhidos por época ao longo do intervalo e pela ordem dos registros, sem selecionar eventos com base na proximidade de `c`.
+
+## Método e limites
+
+O horário registrado é o mínimo da separação angular aparente entre Io e Júpiter. O classificador chama de trânsito ou ocultação quando o mínimo está dentro do disco aparente de Júpiter e usa as distâncias relativas para determinar se Io está à frente ou atrás. Esse procedimento não localiza imersões ou emersões na sombra joviana; portanto, esses registros não devem ser descritos como eclipses de Io.
+
+O emparelhamento entre modos procura o mínimo temporalmente mais próximo dentro da tolerância configurada e conserva no CSV os pares recusados com a justificativa. A tolerância de pareamento não prova que dois mínimos sejam o mesmo evento: confira visualmente os casos usados antes de interpretar o ajuste.
+
+Os horários produzidos pelo Stellarium vêm de um modelo que já calcula a propagação da luz. A regressão é uma reconstrução computacional e uma verificação interna do simulador, não uma medição observacional independente de `c`. Se os atrasos não forem coerentes ou a incerteza continuar grande, não substitua os resultados publicados por uma estimativa aparentemente melhor obtida por seleção de dados.
+
+## Materiais da atividade
+
+Além do artigo, dos dados e do código com instruções de execução, a atividade pede evidências visuais e um vídeo de 7–12 minutos. As capturas devem mostrar eventos correspondentes com tempo-luz desligado e ligado; no vídeo, apresente a coleta, o CSV, a análise, os gráficos e as limitações da simulação. Inclua o link público ou não listado do vídeo na entrega.
+
+## Arquivos principais
+
+- `artigo_roemer.tex`: manuscrito atual;
+- `coletar_roemer_http.py`: nova coleta pelo Remote Control HTTP, sem MCP;
+- `analise_roemer.py`: regressões e gráficos a partir do CSV;
+- `dados_roemer_stellarium.csv` e `dados_roemer_stellarium_mcp.json`: conjunto anterior, mantido sem alteração;
+- `.tools/`: scripts e arquivos do fluxo MCP anterior.
+
+## Documentação do Stellarium
+
+- [Guia do Stellarium 26.3: Remote Control](https://stellarium.org/guide/)
+- [Referência da API HTTP do Remote Control](https://stellarium.org/doc/23.0/remoteControlApi.html)
+
+## Compilação do artigo
+
+Compile `artigo_roemer.tex` na raiz do projeto com uma distribuição LaTeX que inclua TikZ e `longtable`, por exemplo `pdflatex artigo_roemer.tex`.

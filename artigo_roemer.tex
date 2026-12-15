@@ -17,7 +17,7 @@
 
 \title{Reconstrução computacional do método de Rømer com Io e o Stellarium\\[4pt]\large A computational reconstruction of Rømer's method using Io and Stellarium}
 
-\author{ANDRÉ FELIPE DE OLIVEIRA LOPES\\\small Instituto Federal do Norte de Minas Gerais --- Campus Montes Claros\\\small Bacharelado em Ciência da Computação; disciplina de Física}
+\author{ANDRÉ FELIPE DE OLIVEIRA LOPES\small Instituto Federal do Norte de Minas Gerais --- Campus Montes Claros\small Bacharelado em Ciência da Computação; disciplina de Física}
 \date{Dezembro de 2026}
 
 \begin{document}
@@ -25,17 +25,17 @@
 
 \begin{abstract}
 \fontsize{10.5}{14}\selectfont
-Este trabalho reconstrói computacionalmente o argumento de Rømer sobre a propagação finita da luz usando passagens aparentes de Io diante e atrás do disco de Júpiter no Stellarium 26.3.0, controlado pelo protocolo MCP local. Foram examinadas 12 épocas entre junho de 2025 e abril de 2026. Uma varredura automatizada localizou mínimos da separação angular, comparou os horários com a correção de tempo-luz desligada e ligada e registrou distância e instante em UTC. Dos 88 registros candidatos, 68 pares passaram os critérios geométricos e temporais; os demais foram mantidos no CSV com justificativa de descarte. O ajuste linear completo forneceu $\hat c_{\mathrm{sim}}=294\,052\pm115\,605~\mathrm{km/s}$, com erro relativo de 1,91\% em relação ao valor de referência. A dispersão e a incerteza elevada limitam a precisão. Como o Stellarium gera os horários com um modelo que já inclui a propagação da luz, esse resultado verifica internamente o simulador e não constitui uma determinação observacional independente de $c$.
+Este trabalho reconstrói computacionalmente o argumento de Rømer sobre a propagação finita da luz usando passagens aparentes de Io diante e atrás do disco de Júpiter no Stellarium 26.3.0. O programa Python controla o Stellarium diretamente pela API HTTP local, sem MCP. Foram examinadas 12 épocas entre junho de 2025 e abril de 2026, com três ocorrências refinadas por época. Dos 36 pares candidatos, 34 atenderam aos critérios geométricos e temporais; dois mínimos próximos à borda do intervalo de busca foram descartados. O ajuste linear completo forneceu $\hat c_{\mathrm{sim}}=302\,014\pm4\,598~\mathrm{km/s}$, com erro relativo de 0,74\% em relação ao valor de referência. A incerteza estatística é muito menor que no primeiro processamento, mas não inclui sistemáticos do modelo. Como os horários vêm do próprio simulador, o resultado é uma verificação computacional, não uma determinação observacional independente de $c$.
 
-\textbf{Palavras-chave:} Rømer; Io; Stellarium; MCP; tempo de propagação da luz; regressão linear.
+\textbf{Palavras-chave:} Rømer; Io; Stellarium; API HTTP; tempo de propagação da luz; regressão linear.
 \end{abstract}
 
 \renewcommand{\abstractname}{Abstract}
 \begin{abstract}
 \fontsize{10.5}{14}\selectfont
-This work computationally reconstructs Rømer's argument for finite light propagation using apparent transits and occultations of Io by Jupiter in Stellarium 26.3.0, controlled through the local MCP interface. Twelve epochs between June 2025 and April 2026 were examined. An automated scan located minima in angular separation, compared event times with the light-time correction disabled and enabled, and recorded UTC timestamps and distance. Of 88 candidate records, 68 pairs passed the geometric and temporal criteria; every rejected record remains in the CSV with a reason. The full linear fit yielded $\hat c_{\mathrm{sim}}=294,052\pm115,605~\mathrm{km/s}$, a relative error of 1.91\% against the reference value. The scatter and large uncertainty limit the precision. Since Stellarium generates the timestamps with a model that already includes light propagation, this result is an internal simulator check rather than an independent observational determination of $c$.
+This work computationally reconstructs Rømer's argument for finite light propagation using apparent transits and occultations of Io by Jupiter in Stellarium 26.3.0. A Python program controls Stellarium through its local HTTP API, without MCP. Twelve epochs between June 2025 and April 2026 were examined, with three occurrences refined per epoch. Of 36 candidate pairs, 34 met the geometric and temporal criteria; two minima close to the search-window boundary were discarded. The full linear fit yielded $\hat c_{\mathrm{sim}}=302,014\pm4,598~\mathrm{km/s}$, a relative error of 0.74\% against the reference value. The statistical uncertainty is much smaller than in the first processing, but does not include model systematics. Since Stellarium generates the timestamps, this is a computational check rather than an independent observational determination of $c$.
 
-\textbf{Keywords:} Rømer; Io; Stellarium; MCP; light-travel time; linear regression.
+\textbf{Keywords:} Rømer; Io; Stellarium; HTTP API; light-travel time; linear regression.
 \end{abstract}
 
 \section{Introdução}
@@ -113,13 +113,11 @@ Rømer observou que a chegada dos eclipses era atrasada quando Júpiter estava e
 
 \section{Materiais e métodos}
 \subsection{Stellarium e protocolo de coleta}
-O Stellarium 26.3.0 foi controlado por um servidor MCP local conectado à API Remote Control na porta 8090 \cite{StellariumGuide}. O estado lido pelo MCP identificou o observador como Montes Claros (latitude $-16.7350^\circ$, longitude $-43.8617^\circ$, altitude 686 m). Para cada uma das 12 épocas propostas na atividade, o script interno examinou uma janela de seis dias, de três dias antes a três dias depois da data central. A propriedade \texttt{SolarSystem.flagLightTravelTime} foi alternada para desligada e ligada.
+O Stellarium 26.3.0 foi controlado diretamente pelo programa Python \texttt{coletar\_roemer\_http.py}, usando a API HTTP local do plugin Remote Control na porta 8090, sem MCP. O observador foi Montes Claros (latitude $-16.7350^\circ$, longitude $-43.8617^\circ$, altitude 686 m). Foram usados tres centros aproximados por epoca em 12 epocas, de junho de 2025 a abril de 2026. Os centros apenas delimitam a busca: cada horario final foi novamente localizado por consultas HTTP, com tempo-luz desligado e ligado.
 
-Em cada configuração, o script variou a data simulada e consultou pelo motor do Stellarium as posições aparentes de Io e Júpiter. A separação angular centro a centro foi amostrada inicialmente em passos de 60 min; cada mínimo local foi refinado em passos de 2 min. O instante registrado é o mínimo da separação, e não o primeiro contato visual nem o início de um eclipse na sombra joviana. A distância Terra--Júpiter foi obtida do campo \texttt{distance} de Júpiter e expressa em UA; a distância usada no ajuste é a média das duas configurações.
+Em cada busca local, a separacao angular entre Io e Jupiter foi refinada em uma janela de ate $\pm240$ min, com resolucao de 2 min. O instante registrado e o minimo da separacao, nao o primeiro contato nem um eclipse na sombra joviana. A distancia Terra--Jupiter foi obtida da API e expressa em UA; no ajuste foi usada a media dos dois modos.
 
-Os mínimos foram pareados com o mínimo temporalmente mais próximo na outra configuração, sem reutilizar um registro e dentro de uma janela de $\pm120$ min. Um par foi aceito quando a separação ficou dentro do raio angular aparente de Júpiter nos dois modos, a geometria relativa frente/atrás foi consistente e o horário com tempo-luz foi posterior. Esses critérios identificam trânsitos e ocultações geométricas, não imersões/emersões na sombra de Júpiter. Todos os candidatos descartados, inclusive os sem par, permanecem no arquivo \texttt{dados\_roemer\_stellarium.csv} com uma razão explícita.
-
-Os horários são ISO 8601 em UTC. O CSV e o JSON guardam os registros e os dados brutos exportados pelo script do Stellarium. O procedimento foi acionado por \texttt{run\_roemer\_mcp.mjs}; \texttt{process\_roemer\_mcp.mjs} faz o pareamento e a auditoria.
+Os minimos foram pareados pelo instante mais proximo na outra configuracao, sem reutilizacao e dentro de $\pm120$ min. Os pares aceitos atendem aos criterios geometricos de passagem pelo disco aparente e ordem temporal. Dois candidatos proximos e borda da busca foram descartados por refinamento inconclusivo. Os horarios estao em UTC. CSV e JSON conservam pares e dados brutos dos dois modos.
 
 \subsection{Modelo e análise computacional}
 Para cada par aceito, calculou-se
@@ -134,7 +132,7 @@ O ajuste por mínimos quadrados ordinários foi
 \qquad \hat c_{\mathrm{sim}}=\frac{1}{\hat b}.
 \label{eq:ajuste}
 \end{equation}
-O intercepto foi estimado livremente. O valor de referência de $c$ não foi usado no ajuste. Os conjuntos de comparação foram definidos antes da análise: três eventos, um em cada época inicial, intermediária e final; 12 eventos, o primeiro aceito de cada época; 24 eventos, os dois primeiros aceitos de cada época; e a amostra completa, com todos os pares aceitos. O script \texttt{analyze\_roemer\_mcp.mjs} calcula inclinação, intercepto, resíduos, incerteza da inclinação e incerteza propagada de $c$.
+O intercepto foi estimado livremente. O valor de referência de $c$ não foi usado no ajuste. Os conjuntos de comparação foram definidos antes da análise: três eventos, um em cada época inicial, intermediária e final; 12 eventos, o primeiro aceito de cada época; 24 eventos, os dois primeiros aceitos de cada época; e a amostra completa, com todos os pares aceitos. O script \texttt{.tools/analyze\_roemer\_http.mjs} calcula inclinação, intercepto, resíduos, incerteza da inclinação e incerteza propagada de $c$.
 
 \subsection{Incertezas e repetibilidade}
 A resolução temporal do procedimento automatizado é de 2 min, definida pelo passo usado no refinamento local. Não foi feita repetição manual de seis eventos; portanto, não há uma estimativa independente de incerteza visual. A incerteza de $\hat b$ reportada é o erro-padrão OLS calculado a partir da dispersão dos resíduos, e
@@ -148,33 +146,27 @@ Essa incerteza não incorpora os erros de modelo, o agrupamento de eventos da me
 
 \section{Resultados e discussão}
 \subsection{Dados coletados e ajuste completo}
-O processo MCP produziu 88 registros candidatos. Após manter pares temporais consistentes que correspondem a passagens pelo disco aparente de Júpiter, restaram 68 eventos: 31 trânsitos e 37 ocultações, distribuídos nas 12 épocas. Vinte registros foram descartados e continuam auditáveis no CSV. Na amostra aceita, as distâncias variam de 4,232 a 6,160 UA e os atrasos pareados variam de 120 a 7\,080 s.
+A coleta HTTP produziu 36 pares candidatos nas 12 epocas. Foram aceitos 34 e descartados dois por estarem proximos e borda da busca. Na amostra aceita, as distancias variam de 4,232 a 6,159 UA e os atrasos pareados de 2\,100 a 3\,120 s. Para comparacao, a propagacao e velocidade de referencia preve cerca de 2\,112 a 3\,073 s, compativel em ordem de grandeza.
 
-O ajuste de toda a amostra resultou em $\hat a=466.72~\mathrm{s}$ e $\hat b=(3.401\pm1.337)\times10^{-6}~\mathrm{s/km}$. Logo, $\hat c_{\mathrm{sim}}=294\,052\pm115\,605~\mathrm{km/s}$. O erro relativo em relação a $c_{\mathrm{ref}}$ é 1,91\%, mas a incerteza propagada é aproximadamente 39\% do valor estimado. A proximidade do valor de referência não deve ser interpretada sem considerar essa incerteza e a origem simulada dos dados.
-
-Há também um alerta de consistência física: para 4,232--6,160 UA, o tempo de propagação calculado com $c_{\mathrm{ref}}$ fica entre aproximadamente 2\,112 e 3\,074 s, enquanto os atrasos pareados aceitos vão de 120 a 7\,080 s. A tolerância de pareamento adotada não eliminou toda associação ambígua. Assim, os pares que passaram os filtros geométricos não devem ser tomados como validação evento a evento; o ajuste OLS é um diagnóstico da saída do simulador e a estimativa de $c$ não é confiável como resultado experimental.
+O ajuste completo resultou em $\hat a=20.08~\mathrm{s}$ e $\hat b=(3.311\pm0.050)\times10^{-6}~\mathrm{s/km}$. Portanto, $\hat c_{\mathrm{sim}}=302\,014\pm4\,598~\mathrm{km/s}$, com erro relativo de 0,74\%. A incerteza estatistica e cerca de 1,5\% do valor estimado; nao inclui sistematicos do simulador ou da selecao de eventos.
 
 \begin{table}[ht]
 \centering\small
-\caption{Resultados dos ajustes em amostras definidas pela distribuição temporal. $\sigma_b$ e $\sigma_c$ são erros-padrão propagados.}
+\caption{Resultados dos ajustes nas amostras temporais.}
 \label{tab:resultados}
 \begin{tabular}{lrrrrrrr}\toprule
-Amostra & $N$ & $\hat a$ (s) & $\hat b$ (s/km) & $\sigma_b$ (s/km) & $\hat c$ (km/s) & $\sigma_c$ (km/s) & Erro (\%)\\\midrule
-3 eventos & 3 & $-2200.23$ & $6.226\times10^{-6}$ & $1.180\times10^{-6}$ & 160625 & 30447 & 46.42\\
-12 eventos & 12 & $-644.45$ & $4.594\times10^{-6}$ & $1.401\times10^{-6}$ & 217666 & 66380 & 27.39\\
-24 eventos & 24 & $-555.02$ & $4.699\times10^{-6}$ & $2.209\times10^{-6}$ & 212791 & 100007 & 29.02\\
-Completa & 68 & $466.72$ & $3.401\times10^{-6}$ & $1.337\times10^{-6}$ & 294052 & 115605 & 1.91\\\bottomrule
+Amostra & $N$ & $\hat a$ (s) & $\hat b$ (s/km) & $\sigma_b$ (s/km) & $\hat c$ (km/s) & $\sigma_c$ (km/s) & Erro (\%)\\
+\midrule
+3 eventos & 3 & 235.99 & $3.068\times10^{-6}$ & $0.052\times10^{-6}$ & 325920 & 5506 & 8.72\\
+12 eventos & 12 & 27.38 & $3.308\times10^{-6}$ & $0.076\times10^{-6}$ & 302312 & 6919 & 0.84\\
+24 eventos & 24 & 44.71 & $3.279\times10^{-6}$ & $0.066\times10^{-6}$ & 304969 & 6145 & 1.73\\
+Completa & 34 & 20.08 & $3.311\times10^{-6}$ & $0.050\times10^{-6}$ & 302014 & 4598 & 0.74\\
+\bottomrule
 \end{tabular}
 \end{table}
 
 \input{graficos.tex}
-
-Os gráficos mostram a associação aproximadamente linear entre atraso e distância, mas também uma dispersão ampla e resíduos grandes. A regressão completa tem menor erro relativo que as amostras menores, enquanto a incerteza continua elevada. Os eventos não são independentes em sentido estrito: vários compartilham a mesma janela de época e os mesmos modelos orbitais. 
-
-\subsection{Comparação entre amostras}
-A estimativa muda de $160\,625~\mathrm{km/s}$ com três eventos para $217\,666~\mathrm{km/s}$ com 12 e $212\,791~\mathrm{km/s}$ com 24. A amostra completa produz $294\,052~\mathrm{km/s}$, mas com incerteza de $115\,605~\mathrm{km/s}$. A sequência não converge monotonicamente: os dados ilustram a sensibilidade a cobertura temporal, seleção de eventos e resíduos, e não demonstram que uma amostra maior sempre forneça um valor mais exato. As amostras de 3, 12 e 24 foram escolhidas por época, sem usar o erro em relação ao valor de referência para selecionar registros.
-
-Os arquivos \texttt{resultados\_roemer/resumo\_regressoes.csv}, \texttt{dados\_roemer\_stellarium.csv} e \texttt{dados\_roemer\_stellarium\_mcp.json} permitem reproduzir os cálculos e rastrear os descartes.
+As amostras de 3, 12 e 24 eventos fornecem estimativas proximas ao valor de referencia. Os subconjuntos foram definidos pela distribuicao temporal, sem selecao pela proximidade do valor de referencia. O arquivo \texttt{resultados\_roemer/resumo\_regressoes.csv} reune os resultados.
 
 \subsection{Resíduo acumulado histórico}
 Para dois eventos do mesmo tipo separados por $n$ revoluções conhecidas, o resíduo
@@ -191,13 +183,13 @@ Também há pareamentos descartados e resíduos altos, indicando que a mera orde
 \subsection{Observação independente de $c$}
 Uma transformação desta atividade em determinação observacional exigiria horários independentes obtidos por observação óptica com relógio sincronizado, efemérides não fornecidas pela mesma configuração, distâncias calculadas por um modelo externo ou dados astrométricos independentes e controle das épocas. Uma fonte independente também permitiria comparar tempos de eclipse, ocultação ou trânsito sem usar o recurso \emph{Simulate light speed} como gerador das diferenças.
 
-\section{Conclusões}
-O Stellarium, controlado pelo MCP local, permitiu registrar 68 pares aceitos de trânsitos e ocultações de Io em 12 épocas, mantendo no CSV os candidatos descartados e suas justificativas. O ajuste completo forneceu $\hat c_{\mathrm{sim}}=294\,052\pm115\,605~\mathrm{km/s}$ e erro relativo de 1,91\%. As amostras de 3, 12 e 24 eventos produziram valores diferentes, mostrando sensibilidade ao número e à distribuição dos registros.
+\section{Conclusoes}
+A coleta direta pela API HTTP do Stellarium produziu 34 pares aceitos de transitos e ocultacoes geometricas de Io em 12 epocas. O ajuste completo forneceu $\hat c_{\mathrm{sim}}=302\,014\pm4\,598~\mathrm{km/s}$, com erro relativo de 0,74\%. As amostras menores tambem ficaram proximas ao valor de referencia.
 
-O resultado não é uma determinação independente da velocidade da luz: os horários comparados são gerados pelo modelo de propagação do próprio Stellarium. Além disso, o intervalo dos atrasos observados excede muito a faixa esperada pelo valor de referência, o que impede tratar o ajuste como medida confiável. O procedimento permanece útil para reconstruir computacionalmente o raciocínio de Rømer e examinar rastreabilidade e limitações. Uma experiência independente exigiria horários observados, relógios e efemérides não derivados da mesma simulação.
+O resultado e uma reconstrucao computacional, nao uma determinacao observacional independente: os horarios sao produzidos pelo proprio modelo do Stellarium. A incerteza OLS nao inclui sistematicos nem dependencias entre eventos.
 
 \section*{Declaração de autoria e auxílio}
-Os dados foram coletados automaticamente pelo Stellarium 26.3.0 por meio do MCP local e os cálculos foram reproduzidos com os scripts listados no apêndice. A redação e a organização deste artigo receberam auxílio de inteligência artificial, que deve ser declarado conforme as orientações da disciplina. A análise não transforma a simulação em observação independente.
+Os dados foram coletados automaticamente pelo Stellarium 26.3.0 por meio da API HTTP local e os cálculos foram reproduzidos com os scripts listados no apêndice. A redação e a organização deste artigo receberam auxílio de inteligência artificial, que deve ser declarado conforme as orientações da disciplina. A análise não transforma a simulação em observação independente.
 
 \begin{thebibliography}{99}
 \bibitem{Laporte2017} LAPORTE, Rafael Sobrinho. \emph{Ole Roemer e a velocidade da luz: explorando aspectos da natureza da ciência em uma proposta de ensino}. Dissertação (Mestrado) --- Universidade de São Paulo, São Carlos, 2017. doi:10.11606/D.76.2018.tde-30012018-160438.
@@ -208,9 +200,9 @@ Os dados foram coletados automaticamente pelo Stellarium 26.3.0 por meio do MCP 
 
 \appendix
 \section{Arquivos e reprodução}
-O arquivo \texttt{dados\_roemer\_stellarium.csv} contém os registros aceitos e descartados, com horários UTC, tipo geométrico, distâncias, critérios e justificativas. \texttt{dados\_roemer\_stellarium\_mcp.json} conserva também os mínimos brutos obtidos nas duas configurações. A tabela completa dos 68 pares usados está na Tabela~\ref{tab:dados}.
+O arquivo \texttt{dados\_roemer\_http.csv} contem pares aceitos e descartados; \texttt{dados\_roemer\_http.json} guarda os menimos brutos dos dois modos; \texttt{dados\_roemer\_http\_sementes.json} registra os centros aproximados usados. A tabela dos 34 pares aceitos este na Tabela~\ref{tab:dados}.
 
-Com Stellarium aberto e o plug-in Remote Control ativo na porta 8090, execute a partir da pasta \texttt{.tools}: \texttt{node run\_roemer\_mcp.mjs}, \texttt{node process\_roemer\_mcp.mjs} e \texttt{node analyze\_roemer\_mcp.mjs}. O primeiro comando aciona a varredura via MCP; os demais pareiam e analisam os dados. O critério completo de filtragem está no CSV e no processador.
+Com Stellarium aberto e Remote Control ativo na porta 8090, execute na raiz: \texttt{python coletar\_roemer\_http.py --stellarium-version 26.3.0 --seed-json dados\_roemer\_http\_sementes.json --coarse-minutes 240 --refine-minutes 2 --csv dados\_roemer\_http.csv --json dados\_roemer\_http.json --force}. Para atualizar regressees e figuras: \texttt{node .tools/analyze\_roemer\_http.mjs}.
 
 \clearpage
 \input{dados_validos.tex}

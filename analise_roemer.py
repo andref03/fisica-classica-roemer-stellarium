@@ -61,27 +61,31 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out/"dados_calculados.csv", index=False)
 
-    # Regras de amostra: ajuste o mesmo subconjunto definido na atividade.
+    # Seleciona épocas distribuídas por todo o intervalo, sem usar o valor
+    # de c de referência para escolher eventos.
     epocas = sorted(df["epoca"].dropna().unique())
     complete = df
-    twelve = complete.drop_duplicates("epoca").copy()
-    # Seleciona até 12 épocas distribuídas; 12 ocorrências máximas neste bloco.
-    if len(epocas) > 12:
-        idx = np.linspace(0, len(epocas)-1, 12, dtype=int)
-        selected_epocas = [epocas[i] for i in idx]
-        complete12 = complete[complete["epoca"].isin(selected_epocas)].copy()
-    else:
-        complete12 = complete.copy()
-    twelve = complete12.groupby("epoca", sort=True).head(1).reset_index(drop=True)
 
-    def three_epochs_subset(data):
-        ep = sorted(data["epoca"].unique())
-        if len(ep) < 3:
-            return data.iloc[:0].copy()
-        # Substituir por T-100, T0 e T+100 após confirmar os rótulos no CSV.
-        return data[data["epoca"].isin(ep[::max(1,len(ep)//3)])].groupby("epoca").head(1).reset_index(drop=True)
+    def distributed_epochs(count):
+        if len(epocas) <= count:
+            return epocas
+        indexes = np.linspace(0, len(epocas)-1, count, dtype=int)
+        return [epocas[i] for i in indexes]
 
-    samples = {"3_epocas": three_epochs_subset(df), "12_ocorrencias": twelve, "completa": complete}
+    def first_per_epoch(count):
+        selected = complete[complete["epoca"].isin(distributed_epochs(count))]
+        return selected.groupby("epoca", sort=True).head(1).reset_index(drop=True)
+
+    def first_two_per_epoch(count):
+        selected = complete[complete["epoca"].isin(distributed_epochs(count))]
+        return selected.groupby("epoca", sort=True).head(2).reset_index(drop=True)
+
+    samples = {
+        "3_eventos": first_per_epoch(3),
+        "12_eventos": first_per_epoch(12),
+        "24_eventos": first_two_per_epoch(12),
+        "completa": complete,
+    }
     rows = []
     for name, sample in samples.items():
         if len(sample) < 3:
