@@ -11,10 +11,10 @@ O coletor recomendado nesta branch é `coletar_roemer_http.py`. Ele controla o S
 3. Na raiz do projeto, execute:
 
 ```powershell
-python coletar_roemer_http.py --stellarium-version 26.3.0
+python coletar_roemer_http.py --stellarium-version 26.3.0 --seed-json dados_roemer_http_sementes.json --coarse-minutes 240 --refine-minutes 2 --force
 ```
 
-Para acelerar uma nova coleta usando apenas os horários aproximados do arquivo bruto anterior como centros de busca, acrescente `--seed-json dados_roemer_stellarium_mcp.json`. Cada mínimo final ainda é localizado novamente por consultas HTTP ao Stellarium; os horários aproximados servem só para delimitar a busca local. Sem `--seed-json`, o coletor faz a varredura completa.
+Para acelerar uma nova coleta usando apenas os horários aproximados do arquivo bruto anterior como centros de busca, use `dados_roemer_http_sementes.json` como centros iniciais com os argumentos acima. Cada mínimo final ainda é localizado novamente por consultas HTTP ao Stellarium; os horários aproximados servem só para delimitar a busca local. Sem `--seed-json`, o coletor faz a varredura completa.
 
 O coletor examina as 12 épocas configuradas no código, com uma janela de ±3 dias em cada uma. A coleta pode levar alguns minutos, pois o programa espera a API confirmar cada instante antes de consultar as posições. Os resultados ficam em arquivos separados dos dados existentes:
 
@@ -25,15 +25,17 @@ Se os arquivos de saída já existirem, o programa para para evitar substituí-l
 
 O coletor preserva o estado inicial de tempo-luz, horário e taxa de simulação e tenta restaurá-lo ao terminar. Se uma coleta for interrompida pelo usuário, confira o estado do Stellarium antes de iniciar outra.
 
-### Análise
+### Analise
 
-Com pandas, NumPy e Matplotlib disponíveis no ambiente Python, execute:
+O analisador JavaScript usa apenas modulos nativos do Node.js. Execute-o a partir da pasta `.tools` para gerar o resumo das regressoes, a tabela LaTeX e os graficos usados no artigo:
 
 ```powershell
-python analise_roemer.py dados_roemer_http.csv --saida resultados_roemer_http
+Push-Location .tools
+node analyze_roemer_http.mjs
+Pop-Location
 ```
 
-O analisador gera ajustes para 3, 12, 24 e todos os eventos aceitos, além de gráficos de ajuste e resíduos. Os subconjuntos são escolhidos por época ao longo do intervalo e pela ordem dos registros, sem selecionar eventos com base na proximidade de `c`.
+O script atualiza `resumo_regressoes.csv`, `graficos.tex` e `dados_validos.tex` na raiz e em `resultados_roemer`. Os ajustes cobrem amostras de 3, 12, 24 e todos os eventos aceitos.
 
 ## Método e limites
 
@@ -52,8 +54,8 @@ Além do artigo, dos dados e do código com instruções de execução, a ativid
 - `artigo_roemer.tex`: manuscrito atual;
 - `coletar_roemer_http.py`: nova coleta pelo Remote Control HTTP, sem MCP;
 - `analise_roemer.py`: regressões e gráficos a partir do CSV;
-- `dados_roemer_stellarium.csv` e `dados_roemer_stellarium_mcp.json`: conjunto anterior, mantido sem alteração;
-- `.tools/`: scripts e arquivos do fluxo MCP anterior.
+- `dados_roemer_http.csv`, `dados_roemer_http.json` e `dados_roemer_http_sementes.json`: pares, registros brutos e centros da coleta HTTP atual;
+- `.tools/analyze_roemer_http.mjs`: gera as regressoes e arquivos LaTeX a partir dos dados HTTP.
 
 ## Documentação do Stellarium
 
