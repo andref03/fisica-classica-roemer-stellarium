@@ -265,9 +265,10 @@ A coleta direta pela API HTTP do Stellarium produziu 34 pares aceitos de trânsi
 
 O resultado é uma reconstrução computacional, não uma determinação observacional independente: os horários são produzidos pelo próprio modelo do Stellarium. A incerteza OLS não inclui efeitos sistemáticos nem dependências entre eventos.
 
-\section*{Declaração de autoria e auxílio}
+% \section*{Declaração de autoria e auxílio}
 
-Os dados foram coletados automaticamente pelo Stellarium 26.3.0 por meio da API HTTP local, e os cálculos foram reproduzidos com os scripts listados no apêndice. A redação e a organização deste artigo receberam auxílio de inteligência artificial, que deve ser declarado conforme as orientações da disciplina. A análise não transforma a simulação em observação independente.
+% Os dados foram coletados automaticamente pelo Stellarium 26.3.0 por meio da API HTTP local, e os cálculos foram reproduzidos com os scripts listados no apêndice. A redação e a organização deste artigo receberam auxílio de inteligência artificial, que deve ser declarado conforme as orientações da disciplina. A análise não transforma a simulação em observação independente.
+
 
 \begin{thebibliography}{99}
 
@@ -297,9 +298,11 @@ doi:10.1088/1361-6404/ae3f66.
 
 \end{thebibliography}
 
+\newpage
+
 \appendix
 
-\section{Arquivos e reprodução}
+\section{Apêndice A -- Arquivos e reprodução}
 
 O arquivo \texttt{dados\_roemer\_http.csv} contém os pares aceitos e descartados; \texttt{dados\_roemer\_http.json} guarda os mínimos brutos dos dois modos; e \texttt{dados\_roemer\_http\_sementes.json} registra os centros aproximados utilizados. A tabela dos 34 pares aceitos está na Tabela~\ref{tab:dados}.
 
@@ -317,12 +320,11 @@ Para atualizar as regressões e as figuras, execute:
 \texttt{node .tools/analyze\_roemer\_http.mjs}
 \end{quote}
 
-\clearpage
 
 \input{dados_validos.tex}
 
-\section{Declaração sobre o alcance dos resultados}
+% \section{Declaração sobre o alcance dos resultados}
 
-Os horários analisados não foram lidos visualmente pelo aluno: foram obtidos pelo motor de scripts do Stellarium a partir de mínimos angulares. O artigo chama esses registros de reconstrução computacional. Uma entrega observacional completa ainda requer conferência visual das passagens, capturas de tela e, para estudar eclipses na sombra joviana, um critério geométrico próprio. O CSV mantém os dados brutos para que essa conferência possa ser feita.
+% Os horários analisados não foram lidos visualmente pelo aluno: foram obtidos pelo motor de scripts do Stellarium a partir de mínimos angulares. O artigo chama esses registros de reconstrução computacional. Uma entrega observacional completa ainda requer conferência visual das passagens, capturas de tela e, para estudar eclipses na sombra joviana, um critério geométrico próprio. O CSV mantém os dados brutos para que essa conferência possa ser feita.
 
 \end{document}
